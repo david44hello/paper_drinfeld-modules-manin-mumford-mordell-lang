@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "DrinfeldMM",
+  "definition_names": [],
+  "theorem_names": [
+    "DrinfeldMM.sec1_1_denis_identity",
+    "DrinfeldMM.sec1_1_denis_torsion",
+    "DrinfeldMM.sec1_1_denis_stable",
+    "DrinfeldMM.sec1_1_denis_dense_torsion",
+    "DrinfeldMM.sec1_1_denis_not_stable",
+    "DrinfeldMM.eq1_degree_sync",
+    "DrinfeldMM.lemma_2_1_exponent_criterion",
+    "DrinfeldMM.sec2_torsion_iff_finite_orbit",
+    "DrinfeldMM.sec2_dense_torsion_product",
+    "DrinfeldMM.eq3_exponent_identity",
+    "DrinfeldMM.lemma_4_1_exponents_distinct",
+    "DrinfeldMM.lemma_4_1_pair_span",
+    "DrinfeldMM.eq16_artin_schreier_space",
+    "DrinfeldMM.sec9_1_two_tuples",
+    "DrinfeldMM.sec9_1_uniformizer_exponents"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
