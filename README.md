@@ -1,10 +1,11 @@
 # Demangos's (2016) Manin–Mumford Conjecture Proved for Products of Equal-Rank Drinfeld Modules
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25319871](https://doi.org/10.5281/zenodo.25319871)
+**Release:** `v2` (First version: December 17, 2026; This version: December 18, 2026)  
+**Zenodo Concept DOI:** [10.5281/zenodo.25319871](https://doi.org/10.5281/zenodo.25319871)  
+**Lean 4 formalization (`v2`):** https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v2/lean
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Demangos's (2016) Manin–Mumford Conjecture Proved for Products of Equal-Rank Drinfeld Modules*.
+This repository contains the frozen manuscript (`v2`, with `v1` preserved alongside), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Demangos's (2016) Manin–Mumford Conjecture Proved for Products of Equal-Rank Drinfeld Modules*.
 
 ## Summary
 
@@ -14,8 +15,9 @@ We classify the Zariski closures of torsion points on all subvarieties of arbitr
 
 | Path | Description |
 | --- | --- |
-| `paper/drinfeld_modules_manin_mumford_mordell_lang_v1.pdf` | Frozen `v1` manuscript PDF (18 pages) |
-| `paper/drinfeld_modules_manin_mumford_mordell_lang.tex` | Public LaTeX source for `v1` |
+| `paper/drinfeld_modules_manin_mumford_mordell_lang_v2.pdf` | Frozen `v2` manuscript PDF (19 pages) |
+| `paper/drinfeld_modules_manin_mumford_mordell_lang_v1.pdf` | Frozen `v1` manuscript PDF (18 pages, archived) |
+| `paper/drinfeld_modules_manin_mumford_mordell_lang.tex` | Public LaTeX source for `v2` |
 | `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`DrinfeldMM`, `15` unconditional `PROVED` declarations across `14` `.lean` files, `0` custom axioms) |
 | `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
 | `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
