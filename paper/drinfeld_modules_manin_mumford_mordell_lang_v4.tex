@@ -1,0 +1,811 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage{xurl}
+
+\hypersetup{
+  pdftitle={Demangos's (2016) Manin\textendash{}Mumford Conjecture Proven for Products of Equal-Rank Drinfeld Modules},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\def\UrlBreaks{\do\/}
+
+\newcommand{\stmtname}{}
+\newtheorem*{stmtplain}{\stmtname}
+\newenvironment{stmt}[1]{\renewcommand{\stmtname}{#1}\begin{stmtplain}}{\end{stmtplain}}
+\theoremstyle{plain}
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{question}[conjecture]{Open Question}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\title[Manin--Mumford for products of Drinfeld modules]{Demangos's (2016) Manin--Mumford Conjecture Proven for Products of Equal-Rank Drinfeld Modules}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G09; Secondary 11G50, 14G17, 11R58}
+\keywords{Drinfeld modules, Manin--Mumford conjecture, Mordell--Lang conjecture, torsion points, function fields, Galois representations}
+
+\dimen\footins=9.2in
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize \href{https://doi.org/10.5281/zenodo.25319872}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/SGJFJ.RZGAJ}{mathpreprints.org/SGJFJ.RZGAJ}
+\end{center}
+\vspace{0.7\baselineskip}
+
+\begin{abstract}
+Let \(G\) be a finite product of Drinfeld modules of generic characteristic. We classify the Zariski closures of torsion points on every subvariety of \(G\), and we prove the finite-rank Mordell--Lang theorem for every closed curve and every translate of a closed algebraic subgroup. We impose no restriction on the endomorphism rings, modular transcendence degrees, or ranks of the modules or of the finite-rank point group. When all factors have equal rank, every irreducible component is a translate of a connected algebraic submodule by a torsion point or a point of the group. This proves Demangos's Manin--Mumford conjecture for all equal-rank products and settles the curve case of Denis's Mordell--Lang conjecture. When the ranks differ, the naive product action fails. Instead, we iterate a single parameter on each factor to match all Frobenius degrees, and we obtain one synchronized endomorphism whose connected stable subgroups and their translates classify the Zariski closures. Our proof combines a joint finite-place homothety theorem with the Weil action at infinity on height-scaled point sequences, Artin--Schreier covers, and Samuel's theorem.\footnotemark[2]
+\end{abstract}
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\raggedright
+\item \textbf{2026-12-17, 08:02 UTC} --- This paper, v1: \href{https://doi.org/10.5281/zenodo.25319872}{doi:10.5281/zenodo.25319872} (latest \href{https://doi.org/10.5281/zenodo.25319871}{25319871}) $\cdot$ \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.03344}{Hexagon 2612.03344}
+\item \textbf{2026-12-18, 09:23 UTC} --- T.~Coverdale, \href{https://github.com/thomasrcoverdale-debug/Drinfeld-Mordell-Lang}{github.com/thomasrcoverdale-debug/Drinfeld-Mordell-Lang}
+\item \textbf{2026-12-18, 10:14 UTC} --- T.~Coverdale, \href{https://hexagonmath.org/2612.03831v1}{Hexagon 2612.03831v1} (cites~v1)
+\item \textbf{2026-12-18, 14:20 UTC} --- This paper, v2: \href{https://doi.org/10.5281/zenodo.25386737}{doi:10.5281/zenodo.25386737} $\cdot$ \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v2}{GitHub v2}
+\item \textbf{2026-12-24, 02:32 UTC} --- This paper, v3: \href{https://doi.org/10.5281/zenodo.25586357}{doi:10.5281/zenodo.25586357} $\cdot$ \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v3}{GitHub v3}
+\item \textbf{2026-12-24, 16:50 UTC} --- This paper, v4: \href{https://doi.org/10.5281/zenodo.25607619}{doi:10.5281/zenodo.25607619} $\cdot$ \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v4}{GitHub v4}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean formalization forthcoming.}
+}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+In characteristic zero, the theorems of Raynaud (Manin--Mumford) and of Faltings, Vojta, and McQuillan (Mordell--Lang) describe how subvarieties of a semiabelian variety meet finite-rank subgroups. Over a function field of positive characteristic, Drinfeld modules on the additive group \(\mathbb G_a\) play the role of elliptic curves and abelian varieties. Denis~\cite{Dn} formulated a Mordell--Lang conjecture for finitely generated and finite-rank Drinfeld submodules (see also~\cite{BGT}).
+
+For powers of one Drinfeld module of generic characteristic, Scanlon~\cite{Sc} proved the torsion statement. When we pass to products of distinct Drinfeld modules, a new obstruction arises in positive characteristic. If two factors have unequal ranks, Frobenius powers can intertwine coordinates of different degrees, so a curve with Zariski-dense torsion need not be a translate of an algebraic submodule for the original product action.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/fig1_manin_mumford_landscape.pdf}
+\caption{Manin--Mumford classification for products of Drinfeld modules of generic characteristic, plotted by the number \(k\) of non-isogenous factors and the rank ratio \(\max_i d_i/\min_i d_i\). \textbf{(a)} Prior results covered only products within a single isogeny class (\(k=1\), Scanlon~\cite{Sc}) and products of two equal-rank factors (\(k=2, g=2\), Binyamini--Novikov--Saettone~\cite{BNS}, leaving \(g\ge 3\) open). Denis's rank-\((1,2)\) curve \(x=y^2\)~\cite[Proposition~2.12]{De} ruled out naive \(\Phi\)-stability for unequal ranks (\(\text{ratio}>1\)). \textbf{(b)} Theorem~A preserves both prior cases while proving Demangos's Conjectures~2.17--2.18 for every equal-rank product (\(\text{ratio}=1\), all \(k,g\)) and classifying all unequal-rank products (\(\text{ratio}>1\)) via the synchronized endomorphism \(S=(\phi_{i,t^{D/d_i}})_i\).}
+\label{fig:landscape}
+\end{figure}
+
+In this paper we solve the torsion problem for every subvariety of an arbitrary product, and we solve the finite-rank problem for every curve and every subgroup translate. Let \(A\) be the ring of functions on a smooth projective geometrically integral curve over a finite field that are regular away from a single closed point \(\infty\). We fix an embedding \(A\hookrightarrow\Omega\) into an algebraically closed field \(\Omega\) of characteristic \(p\). Each Drinfeld \(A\)-module \(\phi_i\colon A\to\Omega\{\tau\}\) of generic characteristic is an additive-polynomial action whose linear term agrees with this embedding, where \(\tau(x)=x^p\) is the \(p\)-power Frobenius. We write \(\Phi=(\phi_1,\dots,\phi_g)\) for the coordinatewise product on \(G=\mathbb G_a^g\).
+
+We pick a nonconstant parameter \(t\in A\) and set
+\[
+ d_i=\deg_\tau\phi_{i,t},\qquad D=\operatorname{lcm}_i d_i,\qquad
+ c_i=D/d_i,\qquad S=(\phi_{i,t^{c_i}})_i.                              \tag{1}
+\]
+This single endomorphism \(S\) equalizes the ordinary polynomial degrees of all coordinates to \(p^D\), even when the factor ranks differ. We take all subgroups of algebraic groups with reduced structure, and we call a connected algebraic subgroup \(H\subset G\) \textbf{stable} if \(S(H)=H\). When all factors have equal rank, the stable subgroups are the connected algebraic \(\Phi\)-submodules. In general, we prove below that the class of stable subgroups does not depend on the choice of \(t\).
+
+\begin{stmt}{Theorem A}
+An irreducible closed subvariety \(X\subset G\) contains a Zariski-dense set of torsion points if and only if \(X\) is a translate of a stable subgroup by a torsion point.
+\end{stmt}
+
+\begin{stmt}{Theorem B}
+Let \(\Gamma\subset G(\Omega)\) be a \(\Phi\)-submodule of finite rank, and let \(X\subset G\) be a closed curve (possibly reducible or singular) or a translate of an algebraic subgroup. Every irreducible component of \(\overline{X(\Omega)\cap\Gamma}\) is a translate of a stable subgroup by a point of \(\Gamma\). Thus
+\[
+ X(\Omega)\cap\Gamma = \bigcup_{j=1}^r \bigl(\gamma_j + (H_j(\Omega)\cap\Gamma)\bigr)
+\]
+for finitely many points \(\gamma_j\in\Gamma\) and stable subgroups \(H_j\) with \(\gamma_j+H_j\subset X\). In particular, if a curve \(X\) contains infinitely many points of \(\Gamma\), then \(X\) has an irreducible component \(\gamma+H\) with \(\gamma\in\Gamma\) and \(\dim H=1\).
+\end{stmt}
+
+Here finite rank means that \(\Gamma\) lies in the division hull of a finitely generated \(A\)-submodule of \(G(\Omega)\), or that \(\Gamma\otimes_A\operatorname{Frac}(A)\) has finite dimension over \(\operatorname{Frac}(A)\). A point is torsion if some nonzero element of \(A\) annihilates it. We note that in the unequal-rank case, \(\Gamma\) itself need not be preserved by \(S\). Applying Theorem~A to each irreducible component of the Zariski closure of \(X(\Omega)\cap G_{\mathrm{tor}}\) classifies all torsion closures on arbitrary closed subvarieties \(X\subset G\).
+
+\subsection{Scope, precedents, and Denis's obstruction}
+
+Figure~\ref{fig:landscape} and Table~\ref{tab:comparison} place Theorems~A and~B alongside earlier results on Drinfeld modules. For powers of a single module, the forward direction of Theorem~A is Scanlon's theorem~\cite[Theorem~1]{Sc}. Scanlon suggested in~\cite[Remark~19]{Sc} that his proof extends directly to products of Drinfeld modules. Demangos~\cite{De} emphasized that this naive product statement fails for unequal ranks, and he formulated Manin--Mumford conjectures for abelian uniformizable \(T\)-modules for which some iterate \(\Phi_{t^i}\) has an invertible leading \(\tau\)-matrix~\cite[Conjectures~2.17--2.18]{De}. For products of Drinfeld modules, that invertibility hypothesis holds if and only if all factors have equal rank. Theorem~A therefore settles the product case of~\cite[Conjectures~2.17--2.18]{De}. Binyamini, Novikov, and Saettone~\cite[Theorem~A]{BNS} recently gave a rigid-analytic Pila--Zannier counting proof for products of two equal-rank factors, relating their case~(D) to Denis and Scanlon~\cite[p.~2]{BNS}. We use no counting result of that kind.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of prior Manin--Mumford and Mordell--Lang results for Drinfeld modules of generic characteristic with Theorems~A and~B.}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Work & Product and ranks & Point group \(\Gamma\) & Subvarieties \(X\) & Extra hypotheses \\
+\midrule
+Scanlon~\cite{Sc} & Single module \(\phi^g\) & Torsion & All closed \(X\) & None \\
+Ghioca~\cite{Gh} & Single module \(\phi^g\) & Finitely generated & All \(X\) without pos.-dim.\ cosets & Modular \(\operatorname{tr.deg}_{\mathbb F_p}\ge 2\) \\
+Ghioca--Tucker~\cite{GT} & Arbitrary (equal rk.\ in 4.2) & Cyclic (2.5); rk.\ \(1\) (4.2) & All (2.5); curves (4.2) & Global field; equal rk.\ (4.2) \\
+Ghioca~\cite{GhF} & Single module \(\phi^g\) & Finite-rank div.\ hull & All \(X\) without pos.-dim.\ cosets & Modular \(\operatorname{tr.deg}_{\mathbb F_p}\ge 2\) \\
+Demangos~\cite{De} & Uniformizable \(T\)-modules (equal rk.\ for products) & Torsion & All closed \(X\) & Conjectures~2.17--2.18 posed \\
+BNS~\cite{BNS} & Two equal-rank factors & Torsion & All closed \(X\) & \(g=2\), equal ranks \\
+\midrule
+\textbf{Theorem~A} & \textbf{All products (\(g\ge 1\), any ranks)} & \textbf{Torsion} & \textbf{All closed \(X\)} & \textbf{None (via \(S\))} \\
+\textbf{Theorem~B} & \textbf{All products (\(g\ge 1\), any ranks)} & \textbf{Any finite-rank~\(\Gamma\)} & \textbf{Curves \& cosets} & \textbf{None (via \(S\))} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unequal-rank obstruction appears already in an explicit characteristic-\(2\) example of Denis recorded in~\cite[Proposition~2.12]{De} (see also~\cite[Example~3.5]{BNS} for the lattice viewpoint).
+
+\begin{example}[Denis's unequal-rank parabola]\label{ex:denis}
+We take \(p=2\) and \(A=\mathbb F_2[t]\), and we equip \(G=\mathbb G_a^2\) with the rank-\(1\) Carlitz module \(P=t+\tau\) on the first factor and the rank-\(2\) module \(R=t+(\sqrt{t}+t)\tau+\tau^2\) on the second. Direct composition in \(\Omega\{\tau\}\) yields
+\[
+ \tau R = t^2\tau + (t+t^2)\tau^2 + \tau^3 = (t+\tau)^2\tau = P^2\tau,
+\]
+where powers mean composition. Evaluating both sides at any \(y\in\Omega\) gives \(P^2(y^2)=(R(y))^2\). Every \(R\)-torsion point \(y\) therefore produces a \((P,R)\)-torsion point \((y^2,y)\) on the parabola \(X\colon x=y^2\), because the \(P^2\)-orbit of \(y^2\) is finite. Hence \(X\) carries Zariski-dense torsion and is preserved by the synchronized operator \(S=(P^2,R)\), which equalizes both degrees to \(2^2=4\). Yet \(X\) is not preserved by the naive action \(\Phi_t=(P,R)\), because
+\[
+ \deg_y P(y^2) = 4 \neq 8 = \deg_y R(y)^2.
+\]
+Figure~\ref{fig:denis} depicts this degree mismatch and its synchronization.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_denis_synchronization.pdf}
+\caption{Schematic illustration of Denis's characteristic-\(2\) parabola \(X\colon x=y^2\) from Example~\ref{ex:denis}. \textbf{(a)} The naive action \(\Phi_t=(P,R)\) pairs degree \(2\) with degree \(4\), mapping points \((y^2,y)\) off \(X\) even though \(X\) contains dense torsion. \textbf{(b)} The synchronized operator \(S=(P^2,R)\) equalizes both degrees to \(4\) and satisfies \(\tau R=P^2\tau\), keeping \(X\) invariant as an \(S\)-stable subgroup.}
+\label{fig:denis}
+\end{figure}
+
+For the finite-rank question of Denis~\cite{Dn}, we use the formulation in~\cite[Conjecture~2.4]{GT} with the synchronization correction~(1). Ghioca~\cite{Gh,GhF} treated subvarieties without positive-dimensional additive cosets inside powers of one Drinfeld module under a modular transcendence degree hypothesis. Specifically, he required modular transcendence degree at least \(2\) over \(\mathbb F_p\), meaning relative modular transcendence degree at least \(1\) over \(\operatorname{Frac}(A)\). Under that hypothesis he proved the finitely generated case in~\cite[Theorem~4.11]{Gh} (restated as~\cite[Theorem~2.4]{GhF}) and full division hulls in~\cite[Theorem~3.1]{GhF}.
+
+Ghioca and Tucker~\cite{GT} proved the cyclic case over finite extensions of \(\mathbb F_q(t)\) (\cite[Theorem~2.5]{GT}) and stated a rank-\(1\) division-hull result for curves (\cite[Theorem~4.2]{GT}). As stated for arbitrary products, \cite[Theorem~4.2]{GT} holds when all ranks are equal, but it fails for unequal ranks. Indeed, the division hull of any cyclic module contains all torsion, so Denis's curve \(x=y^2\) meets it in a Zariski-dense set without being a translate of an algebraic \((P,R)\)-submodule (the gap lies in invoking~\cite[Theorem~4.3]{GT}, \cite[Remark~19]{Sc}, and~\cite[Fact~4.4]{GT} for products). We supply the corrected statement in Theorem~B for arbitrary module ranks and arbitrary finite-rank point groups \(\Gamma\), including over global function fields. We do not treat nonlinear subvarieties of dimension at least two in the finite-rank setting. In companion preprints~\cite{GoB,GoH}, we study Bogomolov and Bombieri--Masser--Zannier bounded-height theorems for arbitrary products of Drinfeld modules.
+
+\subsection{Proof overview}
+
+The proof splits into two parts governed by complementary Galois actions. In Part~I (Sections~2--5), the finite-place action settles torsion and finite-rank descent. We prove that a single Galois element acts across all factors by the synchronized scalar powers \((u^{Mc_i})_i\) of any adelic unit \(u\in\widehat A_0^\times\) (Theorem~4.3). Splitting torsion points into \(f\)-primary and prime-to-\(f\) parts yields a diagonal endomorphism \(T=(S_f^M,S_h^M)\) on \(G^2\) of uniform coordinate degree. Our periodicity criteria (Lemmas~2.1 and~2.2) then give Theorem~A, a uniform Galois-orbit bound for torsion translates (Corollary~5.1), and a cocycle descent from finite rank to finite generation (Proposition~5.2).
+
+Finite-place Galois actions act trivially on \(K\)-rational points, so controlling non-torsion finitely generated orbits requires Part~II (Sections~6--9), which works at the infinite place without any open-image theorem. We study the closed \(\mathbb F_p\)-algebra \(R\) generated by the joint Weil representation \((\rho_i(\gamma))_i\) inside the product of skew-series division algebras \(\prod_i D_{P_i}\). We derive the centralizer identity~(8) directly from Stalder's semisimplicity theorem~\cite{St}, match Frobenius reduced norms with our finite-place determinants (Propositions~6.1 and~6.2), and show that \(R\) contains a synchronized iterate \(S_f^N\) (Theorem~6.3).
+
+We realize the Weil action on a Banach space \(V_0\) of height-scaled sequences (Lemma~7.1). Inside an additive subgroup \(B\), invariance under \(R\) produces a positive-dimensional stable subgroup (Proposition~8.1), which yields Theorem~B for subgroup translates. For nonlinear curves, we build Artin--Schreier division covers that lift infinitely many points to a curve of genus at least two (Proposition~9.1). Applying Samuel's theorem~\cite{Sa} then rules out the non-isotrivial case and places infinitely many lifts inside a single Frobenius orbit in the isotrivial case, which our infinite-place Weil action excludes (Corollary~7.2). Appendices~A--D collect the commutator proof of Lemma~4.1, the canonical-height and sequence-space verifications for Section~7, the additive-polynomial lemmas for Section~8, and the Stalder-based proofs of Propositions~6.1 and~6.2.
+
+\subsection{Initial reductions}
+
+Before starting the main proof, we record four reductions that leave Theorems~A and~B unchanged. First, we restrict scalars from \(A\) to \(A_0=\mathbb F_p[t]\), with fraction field \(F=\mathbb F_p(t)\). Since \(A\) is finite over \(A_0\), every nonzero ideal of \(A\) meets \(A_0\) nontrivially, so torsion points and division hulls are unchanged while the degrees \(d_i=\deg_\tau\phi_{i,t}\) become the \(A_0\)-ranks. Second, we may work over the algebraic closure \(\bar K\) of a finitely generated field \(K/\mathbb F_p\) containing the coefficients of the varieties, the modules, and a finite generating set before division. All division polynomials are separable in generic characteristic, so we freely enlarge \(K\) by finite extensions.
+
+Third, we replace each factor \(\phi_i\) by an isogenous module whose \(A_0\)-endomorphism ring is the full ring \(B_i\) of functions regular away from the unique infinite place in a finite extension \(E_i/F\), with all endomorphisms defined over \(K\). We identify \(E_i\) with a subfield of \(K\) via the derivative. The generic endomorphism ring is commutative, and~\cite[Proposition~4.3 and its proof]{Pi} supply the normalization isogeny. Commutativity also follows by looking at the lowest nonzero term of an endomorphism commuting with \(\phi_{i,t}\), since an initial exponent \(j>0\) would force \(t^{p^j}=t\). Solving coefficients from the highest degree downward shows that endomorphisms over \(\bar K\) are separably defined, because the leading term of \(\phi_{i,t}\) is monic after coordinate scaling and the resulting equations have linear part \(-1\). We keep this leading term monic both before and after isogeny, and we set
+\[
+ e_i=[E_i:F],\qquad m_i=d_i/e_i.
+\]
+By the degree formula applied to \(t\), the normalized module \(\phi_i\) has rank \(m_i\) over \(B_i\).
+
+Fourth, we verify that these replacements suffice. Any product isogeny is finite, commutes with the synchronized operators~(1), and has torsion kernel. The preimage of a connected stable subgroup therefore has stable identity component, every component is a translate of that identity component, and torsion translates lift to torsion translates. If a curve or subgroup translate \(X\) meets \(\Gamma\) densely, then its image under the isogeny is of the same type with dense intersection, and \(X\) is an irreducible component of the preimage by dimension. For a subgroup translate, we may pass to the Zariski closure of \(X(\Omega)\cap\Gamma\) and shift by one intersection point to assume \(X\) is an algebraic subgroup, whose components each meet the shifted intersection densely. For curves, we reduce directly to irreducible components with infinite intersection and isolated points.
+
+\begin{remark}[Chronology and subsequent work]
+Our first version appeared publicly on Zenodo on December 17, 2026 (see Footnote~1 for the dates), one day before Coverdale's preprint~\cite{Co}, which cites it. Since its first version, this paper settles Demangos's torsion conjecture for all products (including unequal ranks) and finite-rank Mordell--Lang for all curves and subgroup translates. Coverdale's subsequent preprint extends the finite-rank statement to higher-dimensional varieties, uniform bounds, and Carlitz tensor powers, relying on~\cite{Z} at infinity whereas our proof avoids~\cite{Z}. Specifically, Theorems~A and~B of the present paper establish Manin--Mumford for all closed subvarieties of arbitrary products via the synchronized operator~(1) and the joint finite-place homothety theorem (Theorem~4.3), together with finite-rank Mordell--Lang for curves and translates of algebraic subgroups, deriving the Weil-algebra centralizer at infinity directly from Stalder's published semisimplicity theorem~\cite{St}. Both works use the Galois action at infinity on sequences of growing height; \cite{Co} uses Hasse derivatives for arbitrary dimension and states that it does not use the theorems of the present paper~\cite[p.~3]{Co}.
+\end{remark}
+
+\section{Stable subgroups and periodic varieties}
+
+In this section we prove two geometric lemmas for Theorem~A. We first use formal logarithms to characterize \(S\)-stable connected subgroups and prove that a subgroup stable under two coprime synchronized operators splits as a product. We then show that every irreducible periodic subvariety for a uniform-degree diagonal additive morphism is a translate of an invariant connected subgroup.
+
+For any nonconstant polynomial \(f\in\mathbb F_p[t]\), we set
+\[
+ S_f=(\phi_{i,f^{c_i}})_i .
+\]
+
+\begin{stmt}{Lemma 2.1}
+For a connected algebraic subgroup \(H\subset G\), stability under any positive iterate of \(S_f\) is equivalent to stability under \(S\). For two distinct monic irreducible polynomials \(f,h\in\mathbb F_p[t]\), every connected subgroup of \(G\times G\) stable under a positive iterate of \((S_f,S_h)\) is a product of two stable subgroups.
+\end{stmt}
+
+\begin{proof}
+For each factor \(\phi_i\) we construct an additive formal power series \(\ell_i(X)=X+\sum_{j>0}b_j X^{p^j}\) satisfying
+\[
+ \ell_i\circ\phi_{i,t} = t\,\ell_i.
+\]
+Comparing coefficients determines each \(b_j\) uniquely because \(t^{p^j}-t\neq 0\) in generic characteristic. The series \(\ell_i\) is compositionally invertible, and we need no convergence. Every formal additive endomorphism commuting with multiplication by \(t\) is linear, so \(\ell_i\) linearizes the entire \(A\)-action on factor \(i\).
+
+Over \(\Omega\), any reduced algebraic subgroup \(H\) is smooth, so we pick a coordinate projection that induces an isomorphism on its tangent space at the origin. In logarithmic coordinates, the formal completion of \(H\) is a graph over these input coordinates, where each output is an additive formal series in the inputs. By additivity and the binomial theorem in characteristic \(p\), every such series is a sum of one-variable \(p\)-power series. Invariance under \(S_f^n\) requires that each nonzero term of exponent \(p^a\) from input \(j\) to output \(i\) satisfy
+\[
+ f(t)^{nc_i}=f(t)^{nc_jp^a}.
+\]
+Because \(f(t)\) is nonconstant, this equation holds if and only if \(c_i=c_jp^a\), which is independent of both \(f\) and \(n\).
+
+In the two-block assertion on \(G\times G\), unique factorization in \(\mathbb F_p[t]\) prohibits cross-terms between the \(f\)-block and the \(h\)-block, because \(f(t)^{nc_i}\) and \(h(t)^{nc_j p^a}\) cannot match for positive exponents. The formal subgroup is therefore preserved by projection onto either block. Since the local ring of \(H\) at zero injects into its completion and \(H\) is irreducible, these formal containments hold algebraically, and inclusions under finite endomorphisms are equalities by dimension.
+
+When all factors have equal rank, every \(c_i\) equals \(1\), so every exponent \(p^a\) in the logarithmic graph is \(1\). The graph is then invariant under every common scalar from \(A\), proving the equal-rank claim of Section~1. Finally, changing the parameter \(t\in A\) multiplies all degrees \(d_i\) by a single common rational factor and keeps the ratios \(c_i=D/d_i\) fixed, proving independence of \(t\).
+\end{proof}
+
+We also record the converse of Theorem~A. A point of \(G(\Omega)\) is torsion if and only if its \(S\)-orbit is finite, because every division kernel is finite while a repetition \(S^m(x)=S^n(x)\) (\(m>n\)) gives a nonzero annihilating polynomial in each coordinate. In particular, every connected stable subgroup \(H\) has Zariski-dense torsion. The tangent projection from the proof of Lemma~2.1 restricts to a surjective homomorphism from \(H\) onto a coordinate subspace with finite kernel, so every lift of a torsion point has finite \(S\)-orbit, and the product of one-dimensional torsion sets is dense because each factor has infinite torsion.
+
+\begin{stmt}{Lemma 2.2}
+Let \(T\) act on affine space by separate separable additive polynomials of one common degree \(b>1\). Every irreducible \(T\)-periodic subvariety is a translate of a connected subgroup invariant under a positive iterate of \(T\).
+\end{stmt}
+
+\begin{proof}
+We replace \(T\) by a return iterate and adjust \(b\) so that the irreducible subvariety \(Y\) of dimension \(r\) is fixed by \(T\). Because the leading forms of \(T\) are pure \(b\)-th powers in separate coordinates with nonzero coefficients, \(T\) extends to a finite morphism on projective space that pulls the hyperplane bundle back to its \(b\)-th power. By the projection formula on the projective closure of \(Y\), the restriction \(T^n|_Y\colon Y\to Y\) has degree \(b^{nr}\). Since \(T^n\) is \'etale on affine space, \(Y\) is an irreducible component of the \'etale preimage \(T^{-n}(Y)\), so \(T^n|_Y\) is generically separable.
+
+We now bound \(\operatorname{Stab}(Y)\) from below using generic fibres. Differences of points in a fibre of \(T^n\) lie in \(\ker T^n\). For any \(k\in\ker T^n\) not stabilizing \(Y\), the intersection \(Y\cap(Y-k)\) has dimension strictly less than \(r\). Since \(\ker T^n\) is finite, removing these finitely many proper closed subsets leaves a nonempty open set in \(Y\) on which every fibre difference stabilizes \(Y\). Counting a generic separable fibre gives
+\[
+ b^{nr}\le \#\bigl(\ker T^n\cap\operatorname{Stab}(Y)\bigr).
+\]
+Let \(s=\dim\operatorname{Stab}(Y)\). The homogenized equations of \(\ker T^n\) have empty common zero locus at infinity, so \(s\) general linear combinations of them cut the projective closure of \(\operatorname{Stab}(Y)\) properly in isolated points. By refined B\'ezout,
+\[
+ \#\bigl(\ker T^n\cap\operatorname{Stab}(Y)\bigr) \le \deg\bigl(\overline{\operatorname{Stab}(Y)}\bigr)\cdot b^{ns}.
+\]
+Letting \(n\to\infty\) forces \(s\ge r\). Thus the orbit of a point of \(Y\) under the identity component \(\operatorname{Stab}(Y)^\circ\) has dimension at least \(r\) inside the irreducible variety \(Y\), making \(Y\) a translate of \(\operatorname{Stab}(Y)^\circ\). Subtraction then shows that \(\operatorname{Stab}(Y)^\circ\) is \(T\)-invariant.
+\end{proof}
+
+\section{Frobenius determinants}
+
+To deduce Theorem~A from Section~2, we need one Galois element acting across all factors \(\phi_i\) by synchronized scalar powers (Theorem~4.3), which will act on decomposed torsion pairs by the uniform-degree diagonal map \(T=(S_f^M,S_h^M)\) of Section~5.1. In this section we build the abelian input for both Theorem~4.3 and the infinite-place algebra of Section~6: to each closed point \(x\) of a good-reduction model of \(K\) we attach an element \(\delta_{i,x}\in B_i\) matching the determinant of arithmetic Frobenius, and we synchronize products of these tuples across all factors.
+
+We take a normal integral model of \(K\) of finite type over \(\mathbb F_p\) and shrink to an open subscheme \(U\) on which all \(B_i\)-actions have good reduction. Good reduction requires only integrality of a finite list of generators of \(B_i\) and monicity for \(t\). To check degree preservation under reduction, observe that every nonzero \(b\in B_i\) is integral over \(\mathbb F_p[t]\) with nonzero constant term in the domain \(B_i\), so applying \(\phi_i\) yields an integral equation for \(\phi_{i,b}\) over \(\mathbb F_p[\phi_{i,t}]\) with nonzero constant term. Reduction is therefore injective on \(B_i\) as an operator ring, and the degree valuation lies over the unique infinite place, so degrees are unchanged.
+
+\begin{stmt}{Proposition 3.1}
+Let \(x\in U\) be a closed point whose residue field \(k_x\) has degree \(s\) over \(\mathbb F_p\), and write \(P_i(x)\) for the induced prime of \(B_i\) using absolute degrees over \(\mathbb F_p\).
+\begin{enumerate}
+\item[(a)] For each factor \(i\), there exists \(\delta_{i,x}\in B_i\) with finite divisor
+\[
+ \operatorname{div}_{\mathrm{fin}}(\delta_{i,x})
+ = \frac{s}{\deg P_i(x)}\, P_i(x),                       \tag{2}
+\]
+which equals the determinant of arithmetic Frobenius on the \(B_i\)-adic Tate module of \(\phi_i\) at every finite prime away from the characteristic prime of \(\mathbb F_p[t]\).
+\item[(b)] Set \(E=E_1\cdots E_g\subset K\) and \(e=[E:F]\). There exist a finite excluded set of primes of \(E\) and a fixed positive integer \(b\) with \(D\mid be\) such that, for every monic \(f\in\mathbb F_p[t]\) avoiding the excluded primes, a product of positive powers of tuples \((\delta_{i,x})_i\) at closed points \(x\in U\) above the zeros of \(f\) in \(E\) equals
+\[
+ \bigl(f^{b[E:E_i]}\bigr)_i,\qquad
+ b[E:E_i]=(be/D)\,c_i m_i .                                \tag{3}
+\]
+\end{enumerate}
+\end{stmt}
+
+In Proposition~6.2 we also identify \(\delta_{i,x}\) with the reduced norm of the corresponding Weil element at infinity. We prove parts~(a) and~(b) of Proposition~3.1 in the next two subsections.
+
+\subsection{Computation on additive polynomials}
+
+We prove Proposition~3.1(a). Suppress \(i\), write \(z\) for the indeterminate acting on the right by the reduction \(\bar\phi_t\), and put \(\kappa=\overline{k_x}\). The module \(M=\kappa[\tau]\), with left \(\kappa\)-scalars and right \(B\)-action, is free of rank \(d\) over \(\kappa[z]\) by right Euclidean division. We claim that \(M\) is projective of constant rank \(m=d/e\) over \(\kappa\otimes_{\mathbb F_p}B\).
+
+Since \(B\) is smooth over \(\mathbb F_p\), the ring \(\kappa\otimes_{\mathbb F_p}B\) is a finite product of smooth affine curve rings finite over \(\kappa[z]\). On each Dedekind component, \(M\) is finitely generated and torsion-free, because any nonzero element on a component divides a nonzero polynomial in \(z\) there. Thus \(M\) is projective on every component. Left multiplication by \(\tau\) permutes the components transitively with a Frobenius twist on coefficients and becomes invertible over the total fraction ring (its image has codimension one over \(\kappa\)), which forces equal ranks on all components.
+
+Right multiplication by \(\tau^s\) commutes with the reduced \(B\)-action, and we define \(\delta_x\) to be its determinant over \(\kappa\otimes_{\mathbb F_p}B\). Since right multiplication by \(\tau^s\) commutes with left multiplication by \(\tau\), its determinant is fixed by Frobenius on \(\kappa\) and lies in \(B\). We filter the cokernel \(M/M\tau^s\) by the powers \(\tau^j\) for \(0\le j<s\). Writing \(\partial\) for the linear coefficient, we have
+\[
+ \tau^j\bar\phi_b \equiv \partial(\bar\phi_b)^{p^j}\tau^j \pmod{\tau^{j+1}\kappa[\tau]},
+\]
+so the \(j\)-th quotient carries the character \(\partial(\bar\phi_b)^{p^j}\). Each of the \(\deg P(x)\) geometric points above \(P(x)\) therefore occurs \(s/\deg P(x)\) times in the cokernel. Because the valuation of the determinant of an injective endomorphism of a finitely generated projective module over a Dedekind ring equals the length of its localized cokernel, the length formula yields~(2).
+
+Now let \(\mathfrak l\) be a finite prime of \(B\) away from the underlying characteristic prime of \(A_0=\mathbb F_p[t]\). Good reduction identifies \(\phi[\mathfrak l^n]\) with \(\bar\phi[\mathfrak l^n]\). Since \(\mathfrak l\) need not be principal, we take the monic division polynomial for a power of the underlying prime of \(A_0\), whose derivative is invertible at \(x\), and project onto its \(\mathfrak l\)-primary summand. On the special fibre, evaluation of additive polynomials induces an isomorphism
+\[
+ M/M\mathfrak l^n \simeq \operatorname{Hom}_{\mathbb F_p}\bigl(\bar\phi[\mathfrak l^n],\kappa\bigr).
+\]
+Additive polynomials interpolate every \(\mathbb F_p\)-linear map on a finite \(\mathbb F_p\)-space by the degree bound on kernels, evaluation factors through \(M/M\mathfrak l^n\), and both sides have \(\kappa\)-dimension \(mn\deg\mathfrak l\) by the rank of prime-to-characteristic torsion. On this dual, right composition by \(\tau^s\) is precomposition by arithmetic Frobenius. The Artinian local principal ideal ring \(B/\mathfrak l^n\) is self-dual over \(\mathbb F_p\): its socle has dimension one over the residue field and lies in every nonzero ideal, so a linear form nonzero on the socle gives a perfect multiplication pairing. Passing to the inverse limit identifies \(\delta_x\) with the determinant of arithmetic Frobenius on the \(\mathfrak l\)-adic Tate module.
+
+\subsection{Synchronization}
+
+We now prove Proposition~3.1(b). Let \(B_E\) be the integral closure of \(\mathbb F_p[t]\) in \(E=E_1\cdots E_g\subset K\). By normality of \(U\), we have \(B_E\subset\mathcal O(U)\), and the map \(U\to\operatorname{Spec} B_E\) is dominant. We choose a closed point of the generic fibre of \(U\) over \(\operatorname{Spec} B_E\) and shrink \(\operatorname{Spec} B_E\) to a dense open subscheme so that its closure \(Z\subset U\) is finite flat of fixed positive degree \(\delta\) over that open. Outside a finite excluded set of primes \(P\) of \(E\), every prime \(P\) therefore lifts to a closed point \(x_P\in Z\subset U\) with residue degree \(a_P=[k_{x_P}:k(P)]\le\delta\).
+
+We pick a positive integer \(b_0\) divisible by all integers up to \(\delta\). Given any monic \(f\in\mathbb F_p[t]\) avoiding the excluded primes of \(E\), we form the product of the tuples \((\delta_{i,x_P})_i\) with exponents \(b_0 v_P(f)/a_P\) over the zeros \(P\) of \(f\) in \(E\). By~(2), the finite divisor of the \(i\)-th component is the pushforward to \(E_i\) of \(b_0\) times the finite divisor of \(f\) in \(E\). This pushforward uses the full extension degree \([E:E_i]\), even when \(E/E_i\) is inseparable. Because \(E_i\) has only one infinite place, the \(i\)-th component equals \(f^{b_0[E:E_i]}\) up to a constant. Taking one further common positive power to remove constants and to make \(D\mid be\) gives~(3) for a fixed positive multiple \(b\) of \(b_0\), proving Proposition~3.1.
+
+\section{Joint homotheties at the finite places}
+
+Pink and R\"utsche~\cite{PR} prove that each normalized factor \(\phi_i\) has open Galois image in \(\mathrm{GL}_{m_i}(\widehat B_i)\), though openness on each factor alone still allows arbitrary entanglement across factors. In this section we combine our synchronized determinant tuples~(3) with commutator rigidity inside open subgroups of \(\prod_v\mathrm{GL}_m(O_v)\) (Lemma~4.1, proved in Appendix~A). Together they let us lift joint determinants to simultaneous scalar actions on all adelic Tate modules (Theorem~4.3).
+
+\begin{stmt}{Lemma 4.1}
+Let \(J\) be an open subgroup of \(\prod_v\mathrm{GL}_m(O_v)\) over the finite places \(v\) of a global function field, with \(O_v\) the completed valuation rings. There exists an integer \(b_J>0\) with the following property. Whenever \(N\triangleleft J\) is a closed normal subgroup, \(B\in J\) is central modulo \(N\), and \(z\) is a scalar unit tuple with \(\det B=z^m\), we have \((z^{-1}B)^{b_J}\in N\).
+\end{stmt}
+
+In Appendix~A we examine each place \(v\) using commutators of \(B_v\) with congruence elements \(1+\pi^l X\). Whenever \(J\) contains the full group \(\mathrm{GL}_m(O_v)\) and \(|k|>5\), simplicity of \(\mathrm{PSL}_m(k)\) (for \(a=0\)) and Artin's character independence on \(k^\times\) (for \(a>0\)) show that \(N\) contains the full depth-\(a\) kernel \(L_a\subset\mathrm{SL}_m(O_v)\). At the finitely many remaining places, compactness applied to the linear map
+\[
+ X\longmapsto \pi^{-a}(B_v X B_v^{-1}-X)                            \tag{4}
+\]
+produces a uniform shift \(C\) with \(L_{a+C}\subset N_v\), after which a fixed power kills the finite quotient \(L_a/L_{a+C}\).
+
+\begin{stmt}{Lemma 4.2}
+Let \(H\) be a closed subgroup of a finite product \(\prod_{i=1}^g \mathrm{GL}_{m_i}(\widehat B_i)\) whose coordinate projections are open. There is a fixed integer \(b_H>0\) such that every tuple of scalar matrices \((z_i I_{m_i})_i\) (\(z_i\in\widehat B_i^\times\)) whose determinant tuple \((z_i^{m_i})_i\) lies in the determinant image of \(H\) has its \(b_H\)-th power in \(H\).
+\end{stmt}
+
+\begin{proof}
+We append all \(g\) determinant coordinates as extra abelian factors and induct on the number of matrix coordinates kept in the projection, starting with only the determinants. At each inductive step, after taking the fixed power given by induction, we lift the first \(r\) scalar coordinates and all specified determinants to an element of \(H\). Let \(N\) be the image in the \((r+1)\)-st coordinate of the kernel of projection onto the first \(r\) matrix coordinates and all determinants. Every commutator in \(H\) maps trivially to those coordinates, so the \((r+1)\)-st coordinate \(B\) of our lift is central modulo \(N\). Lemma~4.1 then supplies a uniform power \(b_J\) with \((z^{-1}B)^{b_J}\in N\), letting us correct the \((r+1)\)-st coordinate to the desired scalar without changing the earlier coordinates or any determinant.
+\end{proof}
+
+\begin{stmt}{Theorem 4.3}
+There exists an integer \(M>0\) such that for every \(u\in\widehat A_0^\times\), a single Galois element acts on the torsion of all factors \(\phi_i\) by the scalar tuple \((u^{Mc_i})_i\).
+\end{stmt}
+
+\begin{proof}
+For the normalized modules of Section~1.3, each coordinate Galois image in \(\mathrm{GL}_{m_i}(\widehat B_i)\) is open by Pink and R\"utsche~\cite[Theorem~0.1]{PR} in the form~\cite[Theorem~4.4(a)]{Pi}. We show that the joint determinant image contains \((u^{b[E:E_i]})_i\) for every \(u\in\widehat A_0^\times\). Any finite collection of \(B_i\)-levels is dominated by a single \(A_0\)-level \(\mathfrak n=(n)\subset A_0\) via ideal contraction. By the Chinese remainder theorem, we choose a monic polynomial \(f\in A_0\) satisfying
+\[
+ f\equiv u\pmod{\mathfrak n},\qquad f\equiv 1\pmod{\mathfrak q}
+\]
+for every excluded underlying prime \(\mathfrak q\) of Section~3.2 not dividing \(\mathfrak n\). Excluded primes dividing \(\mathfrak n\) are avoided automatically because \(u\) is a unit there. Since \(\gcd(f,n)=1\), the level-\(\mathfrak n\) torsion is \'etale at every \(x_P\) with \(P\mid f\), so the Frobenius product~(3) acts at level \(\mathfrak n\) with determinants \((f^{b[E:E_i]})_i\equiv (u^{b[E:E_i]})_i\).
+
+By closedness, the entire tuple \((u^{b[E:E_i]})_i\) belongs to the joint determinant image. Applying Lemma~4.2 to the scalar tuple \((u^{(be/D)c_i})_i\), whose \(m_i\)-th powers match~(3), gives a uniform integer \(M>0\) realizing \((u^{Mc_i})_i\) on the normalized Tate modules. These scalar actions descend through the normalization isogenies because they act by scalars on the rational Tate modules, and hence also on the original lattices and torsion.
+\end{proof}
+
+\section{Torsion and descent from finite rank}
+
+We now apply Theorem~4.3 to prove Theorem~A, derive a uniform Galois-orbit bound for torsion translates (Corollary~5.1), and reduce Theorem~B from finite-rank modules to products of finitely generated coordinate modules (Proposition~5.2).
+
+\subsection{Proof of Theorem~A and uniform torsion bounds}
+
+We choose distinct monic irreducible polynomials \(f,h\in\mathbb F_p[t]\) of equal degree, such as \(t\) and \(t+1\). Every torsion point of \(X\) splits uniquely as \(v+w\), where \(v\) has order prime to \(f\) and \(w\) is \(f\)-primary. Let \(\Sigma\subset G^2\) be the set of decomposed pairs \((v,w)\) with \(v+w\in X\), and write \(Z=\overline{\Sigma}\) for its Zariski closure inside the preimage of \(X\) under addition.
+
+We apply Theorem~4.3 to the adelic unit \(u\in\widehat A_0^\times\) that equals \(h\) at \(f\) and equals \(f\) at every other finite place. The resulting Galois element acts on \(\Sigma\) by the synchronized endomorphism
+\[
+ T=(S_f^M,S_h^M).                           \tag{5}
+\]
+Because the primary decomposition is Galois equivariant and \(X\) is defined over \(K\), we have \(T(\Sigma)=\Sigma\). Since \(T\) is finite, \(T(Z)\) is closed and contains \(\Sigma\), so \(T(Z)=Z\); hence \(T\) permutes the irreducible components of \(Z\). Every coordinate of \(T\) has degree \(p^{DM\deg f}\) and nonzero derivative. By Lemmas~2.2 and~2.1, each irreducible component of \(Z\) is a translate of a product \(H_1\times H_2\) of two stable subgroups, necessarily by a torsion pair by density. The image of \(H_1\times H_2\) under addition \(G^2\to G\) is the closed stable subgroup \(H_1+H_2\), so \(X\) is a finite union of torsion translates of stable subgroups. Irreducibility of \(X\) forces it to equal one translate, and Section~2 already gave the converse. This proves Theorem~A.
+
+\begin{stmt}{Corollary 5.1}
+Suppose \(X\subset G\) contains no translate of a positive-dimensional stable subgroup. Then there is a finite set of torsion points, independent of \(y\in G(\Omega)\), that contains every full \(K\)-Galois orbit of torsion points lying in \(X-y\). In particular, only finitely many torsion summands \(\zeta\) occur in expressions \(x=y+\zeta\in X\) with \(y\) rational over a fixed finitely generated field of definition and \(\zeta\) torsion.
+\end{stmt}
+
+\begin{proof}
+For any \(y\in G(\Omega)\), consider torsion points \(\zeta=v+w\) whose entire \(K\)-Galois orbit lies in \(X-y\). All forward iterates \((v_n,w_n)=T^n(v,w)\) under~(5) satisfy \(y+v_n+w_n\in X\), and the same holds for all conjugates of \(\zeta\). By Noetherianity, finitely many of these closed equations cut out the same locus in \((y,v,w)\).
+
+For each fixed \(y\), the resulting fibre \(L_y\subset G^2\) is forward invariant under \(T\). If \(\dim L_y>0\), finiteness of \(T\) makes some maximal-dimensional component of \(L_y\) eventually periodic. Lemmas~2.2 and~2.1 then yield a positive-dimensional product \(H_1\times H_2\) whose image under addition gives a positive-dimensional stable coset inside \(X-y\), a contradiction. Every fibre \(L_y\) is therefore finite of uniformly bounded size (by constructibility of fibre size, or affine B\'ezout), so the \(K\)-Galois orbit of \(\zeta\) has uniformly bounded cardinality.
+
+We check that only finitely many torsion points have bounded degree over \(K\). In each normalized factor, the open adelic Galois image contains \(\mathrm{GL}_{m_i}(O_{\mathfrak l})\) outside finitely many primes \(\mathfrak l\) and a congruence subgroup \(1+\mathfrak l^s M_{m_i}(O_{\mathfrak l})\) at the remaining primes. For \(n>s\ge 1\), varying one matrix entry shows that a primitive vector modulo \(\mathfrak l^n\) has at least \(|B_i/\mathfrak l|^{n-s}\) images under the depth-\(s\) subgroup, and at least \(|(B_i/\mathfrak l^n)^\times|\) images under the full local group. All possible torsion orders are therefore uniformly bounded. When \(y\) is rational over a fixed finite extension of \(K\) and \(y+\zeta\in X\), we enlarge \(K\) by that extension (also in Theorem~4.3) and obtain the final claim.
+\end{proof}
+
+\subsection{Division points}
+
+\begin{stmt}{Proposition 5.2}
+If a closed subvariety \(X\subset G\) contains no translate of a positive-dimensional stable subgroup, then its intersection with any finite-rank \(\Phi\)-submodule is contained in a product of finitely generated \(A_0\)-submodules in the individual coordinates.
+\end{stmt}
+
+\begin{proof}
+Projecting \(\Gamma\) to each coordinate and taking the product of the coordinate division hulls, we may assume \(\Gamma\) is a product of division hulls of finitely generated coordinate modules over \(K\), as in~\cite{GhF,GT}.
+
+Let \(K_*\) be the extension of \(K\) generated by all torsion points of \(G\). For any \(x\in X(\Omega)\cap\Gamma\) and \(\sigma\in\operatorname{Gal}(K^{\mathrm{sep}}/K)\), the difference \(\sigma x-x\) is torsion. As \(\sigma\) ranges over \(\operatorname{Gal}(K^{\mathrm{sep}}/K_*)\), these differences form a subgroup
+\[
+ U_x = \{\sigma x - x : \sigma\in\operatorname{Gal}(K^{\mathrm{sep}}/K_*)\} \subset G_{\mathrm{tor}}
+\]
+that is stable under all of \(\operatorname{Gal}(K^{\mathrm{sep}}/K)\), because conjugating \(\sigma\) shifts \(x\) by a torsion point and leaves \(\sigma x-x\) unchanged for \(\sigma\) fixing \(K_*\). Since \(x+U_x\subset X\), Corollary~5.1 traps \(U_x\) inside a fixed finite set of torsion points independent of \(x\). We pick a single nonzero \(a\in A_0\) killing all \(U_x\), so \(y=\Phi_a(x)\) lies in \(G(K_*)\).
+
+Write \(H=\operatorname{Gal}(K_*/K)\) and set \(\alpha_i(\sigma)=\sigma y_i - y_i\) for the torsion cocycle in coordinate \(i\). Using Theorem~4.3, we choose a central element \(z\in H\) with scalar coordinates \(z_i\in\widehat A_0^\times\) such that each \(z_i-1\) divides a single nonzero polynomial \(b\in A_0\) in \(\widehat A_0\): away from finitely many primes we pick units avoiding the roots of \(u^{Mc_i}=1\) in the residue field, and at the remaining primes we pick units of infinite order in characteristic \(p\). Because \(H\) acts faithfully on torsion, commuting \(\sigma\in H\) with \(z\) gives
+\[
+ (z_i-1)\alpha_i(\sigma) = (\sigma-1)\alpha_i(z).
+\]
+Multiplying by \(b/(z_i-1)\in\widehat A_0\) shows that \(\phi_{i,b}(y_i)=r_i+\xi_i\) with \(r_i\in K\) and \(\xi_i\) torsion.
+
+Each rational point \(r_i\in K\) lies in the \(i\)-th coordinate division hull, whose intersection with \(K\) is finitely generated by~\cite[Theorem~2.7]{Pi} (crediting Poonen over global function fields and Wang in general), applied after removing the finite \(K\)-rational torsion. Appendix~B also gives an elementary self-contained proof directly from the canonical height \(\widehat h\) of Section~7.1.
+
+All preimages of these finitely generated groups under \(\phi_{i,ab}\) lie in finitely generated \(A_0\)-modules over one finite extension of \(K\), obtained by lifting generators and adjoining the finite kernel. By divisibility of torsion, we write every \(x\in X(\Omega)\cap\Gamma\) as such a point plus a torsion point \(\zeta\). Applying Corollary~5.1 again restricts \(\zeta\) to a fixed finite set, and adjoining that set to our generators completes the proof.
+\end{proof}
+
+\section{The algebra of the Weil action at infinity}
+
+We now turn to Part~II of the proof. Proposition~5.2 reduces Theorem~B to sequences of \(K\)-rational points in a product of finitely generated coordinate modules, where \(\operatorname{Gal}(K^{\mathrm{sep}}/K)\) acts trivially. We recover a nontrivial Galois action by conjugating each iterate \(P^k=\phi_{t^k}\) in skew Laurent series by a non-rational series \(C\) over \(K^{\mathrm{sep}}\) so that \(P^k=C\tau^{dk}C^{-1}\). In Section~7 we use height-scaled limits of points to expose the coefficients of \(C\) and turn the Weil action \(\rho(\gamma)=\gamma(C)\tau^{s(\gamma)}C^{-1}\) into a continuous operator on sequences. In the present section we show that the closed \(\mathbb F_p\)-algebra \(R\) generated by the joint Weil representation contains a synchronized iterate \(S_f^N\) (Theorem~6.3).
+
+We use Drinfeld's skew-series construction as presented by Yu~\cite{Yu}, with the normalization~(7) of Zywina~\cite[\S{}2]{Z}. The centralizer identity~(8) below is~\cite[Theorem~4.1]{Z}, and our proof follows the full-faithfulness approach of~\cite[\S{}\S{}2, 4]{Z}, derived directly from Stalder's full-faithfulness theorem~\cite{St} without assuming any result of~\cite{Z}.
+
+Let \(\mathcal D=\bar K((\tau^{-1}))\) be the skew Laurent series ring with \(\tau a=a^p\tau\). Exponents in \(\mathcal D\) are bounded above, and the degree is the largest exponent; leading-term division makes \(\mathcal D\) a complete division ring. Suppressing the factor index \(i\), we set \(P=\phi_t\), \(Q=p^d\), and write \(\mathbb F_Q\) for the field with \(Q\) elements. We choose a series
+\[
+ C=1+\sum_{j\ge 1} u_j\tau^{-j},\qquad
+ PC=C\tau^d .                                          \tag{6}
+\]
+Each coefficient \(u_j\) solves a separable equation \(u_j^Q-u_j=(\text{polynomial in }u_1,\dots,u_{j-1})\), so every \(u_j\) belongs to \(K^{\mathrm{sep}}\). Commuting with \(\tau^d\) and counting coefficients identifies the centralizer of \(P\) in \(\mathcal D\) as
+\[
+ D_P = C\,\mathbb F_Q((\tau^{-1}))\,C^{-1}.
+\]
+This is a central division algebra of degree \(d\) over \(F_\infty=\mathbb F_p((t^{-1}))\), where \(t\) acts by \(P\). The completion \(E_\infty=E_i\otimes_F F_\infty\) is a subfield of \(D_P\).
+
+The Weil group \(W_K\subset\operatorname{Gal}(K^{\mathrm{sep}}/K)\) consists of elements \(\gamma\) acting on \(\overline{\mathbb F}_p\) by an integral power \(s(\gamma)\) of Frobenius. It is dense in \(\operatorname{Gal}(K^{\mathrm{sep}}/K)\) and includes the geometric Galois group fixing \(\overline{\mathbb F}_p\). For \(\gamma\in W_K\), we set
+\[
+ \rho(\gamma)=\gamma(C)\,\tau^{s(\gamma)}\,C^{-1}.         \tag{7}
+\]
+Because \(\gamma\) fixes \(P\), the element \(\rho(\gamma)\) lies in \(D_P^\times\). On \(D_P\), the coefficient action of \(\gamma\) agrees with conjugation by \(\rho(\gamma)\), since on \(\mathbb F_Q((\tau^{-1}))\) it is conjugation by \(\tau^{s(\gamma)}\). Direct substitution proves that \(\rho\) is a homomorphism, and in particular \(\rho(W_K)\) centralizes \(E_\infty\).
+
+Our main infinite-place theorem rests on two single-factor inputs, whose proofs from Stalder's semisimplicity theorem~\cite{St} and specialization at \(x\in U\) are given in Appendix~D.
+
+\begin{stmt}{Proposition 6.1}
+For each normalized factor \(\phi_i\), the centralizer of \(\rho(W_K)\) in \(D_P\) satisfies
+\[
+ \operatorname{Cent}_{D_P}\rho(W_K)=E_\infty .       \tag{8}
+\]
+Consequently, the \(F_\infty\)-linear span of \(\rho(W_K)\) equals \(B_P=\operatorname{Cent}_{D_P}(E_\infty)\), a central division algebra of degree \(m_i=d_i/e_i\) over \(E_\infty\).
+\end{stmt}
+
+\begin{stmt}{Proposition 6.2}
+Let \(x\in U\) be a closed point of residue degree \(s\) as in Section~3, and let \(\gamma\in W_K\) lift arithmetic Frobenius at \(x\) on the finite \'etale covers of \(U\). Then the reduced norm of \(\rho(\gamma)\) in \(B_P/E_\infty\) equals the Frobenius determinant \(\delta_{i,x}\) of Proposition~3.1(a). In particular, the geometric Weil group acts nontrivially via \(\rho_i\) in every factor, even after any finite extension of \(K\).
+\end{stmt}
+
+\begin{stmt}{Theorem 6.3}
+Let \(R\) be the closed \(\mathbb F_p\)-linear span of the tuples \((\rho_i(\gamma))_i\) for \(\gamma\in W_K\) in \(\prod_i D_{P_i}\), where \(P_i=\phi_{i,t}\). For any nonconstant \(f\in\mathbb F_p[t]\) avoiding the exceptional primes of Proposition~3.1(b), there exists \(N>0\) such that
+\[
+ S_f^N\in R.                                \tag{9}
+\]
+\end{stmt}
+
+\begin{proof}
+The closed span \(R\) is a ring. We pick an element of \(W_K\) of positive Weil degree and write \(w=(w_i)_i\in R\) for its image. Its inverse also lies in \(R\), so \(R\) contains the field \(\mathbb F_p((w^{-1}))\). Each \(D_{P_i}\) has finite left dimension over the projected field \(\mathbb F_p((w_i^{-1}))\): in constant-series coordinates, choosing degree representatives modulo \(\deg_\tau w_i\) with leading coefficients running over an \(\mathbb F_p\)-basis of \(\mathbb F_{p^{d_i}}\) supplies a basis of leading coefficients at every degree via powers of \(w_i\), so successive subtraction expands any series over \(\mathbb F_p((w_i^{-1}))\). Thus \(R\) has finite left dimension over \(\mathbb F_p((w^{-1}))\). Every projection \(R_i\subset D_{P_i}\) is a division ring, because right multiplication by a nonzero element of \(R_i\) is an injective endomorphism of a finite-dimensional left space.
+
+We check that each \(R_i\) is finite over its center \(Z_i\). Suppose \(b_1,\dots,b_r\in R_i\) are linearly independent over \(Z_i\). We claim that the right multiplications \(x\mapsto xb_j\) are linearly independent over left multiplications by \(R_i\). In a shortest nontrivial relation \(\sum_j a_j x b_j=0\) for all \(x\in R_i\), normalize \(a_1=1\) and compare substituting \(yx\) with left multiplying by \(y\in R_i\). Minimality forces every \(a_j\) to commute with all \(y\in R_i\), making all \(a_j\) central and contradicting independence of the \(b_j\). In particular, these maps are independent over \(\mathbb F_p((w_i^{-1}))\) inside the finite-dimensional endomorphism space over that field, so \([R_i:Z_i]<\infty\).
+
+By Proposition~6.1 we have \(Z_i\subset E_{i,\infty}\), and the map
+\[
+ R_i\otimes_{Z_i} E_{i,\infty}\longrightarrow B_{P_i}
+\]
+is injective by central simplicity and surjective by the span statement in Proposition~6.1. Hence \(R_i\) has degree \(m_i\) over \(Z_i\), and its reduced norms coincide with the reduced norms in \(B_{P_i}/E_{i,\infty}\) from Proposition~6.2. Distinct projection kernels from \(R\to R_i\) are pairwise comaximal maximal two-sided ideals. By the Chinese remainder theorem, \(R\) splits as a finite product of division rings, with coordinates having equal kernels identified by ring isomorphisms. The integers \(m_i\) agree within each identification class, so componentwise reduced norms map \(R\) into \(R\).
+
+Applying componentwise reduced norms to the Frobenius tuples of Proposition~3.1(b) via Proposition~6.2 places~(3) inside \(R\) through the center embeddings. Let \(m_*\) be a common multiple of all \(m_i\). Raising each identification class to the power \(m_*/m_i\) stays inside the product decomposition of \(R\), and~(3) yields~(9) with \(N=m_*be/D\) for monic \(f\). For nonmonic nonconstant \(f\in\mathbb F_p[t]\), we apply this to its monic associate and multiply \(N\) by \(p-1\) to clear the leading scalar in \(\mathbb F_p^\times\).
+\end{proof}
+
+\section{The Weil action on sequences of points}
+
+We now pass from abstract skew series to sequences of points of growing height in a finitely generated module. Because negligible height does not define an ideal under multiplication, we use only the additive structure.
+
+\subsection{The scale of a finitely generated module}
+
+We fix a normal projective model of \(K\) over a finite field together with an ample divisor, and we let \(h\) be the logarithmic height defined by pole divisors weighted by intersection with the appropriate power of this divisor (extended to finite extensions by pulling back the polarization and dividing by the extension degree; see Appendix~B for standard details). For \(P=\phi_t\) of degree \(Q=p^d\), the canonical height
+\[
+ \widehat h(x) = \lim_{j\to\infty} Q^{-j} h(P^j x)
+\]
+exists, differs from \(h(x)\) by a bounded amount, scales as \(\widehat h(\phi_a(x))=Q^{\deg a}\widehat h(x)\) for nonzero \(a\in A_0\), and vanishes on \(K\) precisely on torsion points.
+
+Let \(z_1,\dots,z_r\in K\) be a basis of a free part of a finitely generated \(A_0\)-module. Extending the local ultrametric seminorms continuously to \(F_\infty^r\) with \(|t|_\infty=Q\), we prove in Appendix~B by compactness of the unit sphere that
+\[
+ \widehat h\left(\sum_{j=1}^r \phi_{a_j}(z_j)\right)
+ \asymp \max_{a_j\neq 0} Q^{\deg a_j}                 \tag{10}
+\]
+for nonzero coefficient vectors \((a_1,\dots,a_r)\in A_0^r\), and adding torsion summands leaves~(10) unchanged. For a sequence of distinct points \(x_n\) in a product of finitely generated coordinate modules, we define \(l_n\) as the largest \(d_i\deg a_{ij,n}\) among the nonzero free coefficients. Up to finitely many terms, \(l_n\) is well defined, tends to infinity, and satisfies \(h(x_n)\asymp p^{l_n}\), because \(Q_i^{\deg a_{ij,n}}=p^{d_i\deg a_{ij,n}}\) in~(10).
+
+\subsection{Height-scaled sequence spaces and the operator \(U_\gamma\)}
+
+Let \((l_n)\) be any sequence of integers tending to infinity. On sequences \(x=(x_n)\) in \(\bar K\) of height \(O(p^{l_n})\), we define the seminorm
+\[
+ \|x\| = \limsup_{n\to\infty} p^{-l_n} h(x_n).
+\]
+Quotienting by zero seminorm and completing yields an additive Banach space \(V\). Every nonzero scalar in \(\bar K\) acts isometrically on \(V\), while \(\tau\) scales the norm by \(p\) and is invertible. Since negative powers \(\tau^{-j}\) have norm \(p^{-j}\), the action extends continuously to \(\mathcal D\) by summation and agrees with multiplication. Every nonzero series in \(\mathcal D\) therefore acts invertibly on \(V\).
+
+Let \(V_0\subset V\) be the closed \(\bar K\)-linear subspace generated by the classes
+\[
+ [b]=(b^{p^{l_n}})_n,\qquad b\in\bar K.
+\]
+Clearly \(V_0\) is preserved by \(\mathcal D\). Via the canonical isomorphism \(\operatorname{Gal}(K^{\mathrm{sep}}/K)\cong\operatorname{Aut}(\bar K/K)\), each \(\gamma\in W_K\) of degree \(s\) extends uniquely to \(\bar K\). We define a continuous additive operator \(U_\gamma\colon V_0\to V_0\) by
+\[
+ U_\gamma\left(\sum_j a_j[b_j]\right)
+ = \sum_j \gamma(a_j)\bigl[b_j^{p^s}\bigr].                 \tag{11}
+\]
+This operator is built to mirror~(7): acting by \(\gamma\) on outer coefficients and by \(\tau^s\) on inner Frobenius powers converts \(Cy\) into \(\gamma(C)\tau^s y=\rho(\gamma)Cy\). In Appendix~B we prove that for \(\overline{\mathbb F}_p\)-independent \(a_j\) and any divisorial valuation \(v\),
+\[
+ v\!\left(\sum_j a_j b_j^{p^{l_n}}\right)
+ = p^{l_n}\min_j v(b_j) + O_v(1)                    \tag{12}
+\]
+unless all \(b_j\) vanish. Summing~(12) shows that~(11) is well defined and satisfies \(\|U_\gamma y\|=p^s\|y\|\) for all \(y\in V_0\), so \(U_\gamma\) extends uniquely to a continuous \(\gamma\)-semilinear operator commuting with \(\tau\). Appendix~B also proves that if a sequence represents a class in \(V_0\) and has the rational form
+\[
+ x_n = \frac{\sum_j a_j b_j^{p^{l_n}}}{\sum_j a'_j (b'_j)^{p^{l_n}}}
+                                                                         \tag{13}
+\]
+with fixed entries and nonzero denominators, then its class in \(V_0\) is fixed by \(U_\gamma\) for every geometric \(\gamma\in W_K\) fixing all \(a_j,a'_j\).
+
+\subsection{Realizing the Weil action}
+
+\begin{stmt}{Lemma 7.1}
+Let \((x_n)\) be a sequence in a product of finitely generated coordinate modules at the common scale \(l_n\) of Section~7.1. After passing to a single subsequence independent of \(\gamma\), the coordinate classes \(x_i\) lie in \(V_0\) and satisfy
+\[
+ U_\gamma x_i = \rho_i(\gamma) x_i               \tag{14}
+\]
+simultaneously for all \(\gamma\in W_K\). The operators in~(14) refer to the chosen field of definition \(K\), which may be enlarged by any fixed finite extension before applying the lemma.
+\end{stmt}
+
+\begin{proof}
+We pass to a subsequence on which \(l_n\bmod D\) is constant, so \(l_n\bmod d_i\) is constant for every factor \(i\). Suppressing the factor index, write
+\[
+ C = \sum_{i\ge 0} u_i\tau^{-i},\qquad
+ C^{-1} = \sum_{j\ge 0} v_j\tau^{-j},\qquad u_0=v_0=1.
+\]
+In Appendix~B we verify from~(6) and \(C^{-1}P=\tau^d C^{-1}\) that the series coefficients obey the uniform height bounds \(h(u_i)=O(1)\) and \(h(v_j)=O((j+1)p^{-j})\).
+
+We write each coordinate of \(x_n\) as an \(\mathbb F_p\)-linear combination of iterates \(P^k(z)\) over a fixed finite list of generators \(z\) with \(dk\le l_n\), up to a bounded torsion term that vanishes in \(V\). For the countably many pairs \((z,r)\) (simultaneously across all factors) with deficit \(r=l_n-dk\ge 0\), we pass diagonally to one subsequence on which each coefficient stabilizes to a fixed value \(\epsilon_{z,r}\in\mathbb F_p\), taking absent terms (in particular all \(r\not\equiv l_n\pmod d\)) to be zero. Whenever \(\epsilon_{z,r}\neq 0\), the nonnegative integer \(k=(l_n-r)/d\) exists for all large \(n\) since \(l_n\bmod d\) is fixed and \(l_n\to\infty\).
+
+In the identity \(P^k=C\tau^{dk}C^{-1}\), we retain the terms of nonnegative \(\tau\)-degree. Evaluated at \(z\), they are
+\[
+ u_i\,v_j^{p^{dk-i}} z^{p^{dk-i-j}},\qquad i+j\le dk.
+\]
+Using our height bounds on \(u_i\) and \(v_j\), dividing each term's height by \(p^{l_n}\) gives at most a constant times
+\[
+ p^{-l_n} + (j+1)p^{-r-i-j}.
+\]
+There are \(O((l_n+1)^3)\) terms in total. The first bound tends to zero as \(n\to\infty\), and the second is summable over \((r,i,j)\). Since \(dk=l_n-r\) in every surviving term for large \(n\), truncating at any fixed total \(r+i+j\) and passing to the limit yields
+\[
+ x = Cy,\qquad
+ y = \sum_{z,r,j} \epsilon_{z,r} \bigl[(v_j z^{p^{-j}})^{p^{-r}}\bigr] \in V_0.            \tag{15}
+\]
+Every bracket in \(y\) has outer coefficient \(1\), and our subsequence does not depend on \(\gamma\). We therefore get \(U_\gamma y=\tau^{s(\gamma)}y\) for all \(\gamma\in W_K\), and semilinearity with~(7) gives \(U_\gamma x=\rho(\gamma)x\), proving~(14).
+\end{proof}
+
+We will use the next consequence in Section~9.2 to rule out the Frobenius orbits produced by Samuel's theorem on isotrivial curves.
+
+\begin{stmt}{Corollary 7.2}
+No sequence of distinct elements in a finitely generated one-coordinate module has the form \(R(F_0^{a_n}P_0)\), where \(P_0\) is a fixed point on a geometrically integral curve over a finite field, \(F_0\) is its finite-field Frobenius, \(R\) is a fixed rational function defined at the indicated points, and \((a_n)\) is a sequence of nonnegative integers.
+\end{stmt}
+
+\begin{proof}
+Suppose such a sequence exists, and enlarge \(K\) to contain all data. Write \(F_0\) for the \(p^b\)-power Frobenius. Choosing an affine chart along a subsequence expresses \(x_n=R(F_0^{a_n}P_0)\) in the form~(13) with \(ba_n\) in place of \(l_n\). Their heights are \(O(p^{ba_n})\), so~(10) bounds \(ba_n-l_n\) from below. Both \(P_0\) and \(R\) must be nonconstant. Passing to the smooth projective model and omitting finitely many exceptional values, the finite map \(R\) to \(\mathbb P^1\) bounds the height of any affine coordinate of the point by \(O(1+h(R))\), since each coordinate is algebraic over the function field generated by \(R\). At least one coordinate of \(P_0\) has positive height and scales by \(p^{ba_n}\) under \(F_0^{a_n}\), so \(ba_n-l_n\) is also bounded from above.
+
+We pass to a subsequence where \(ba_n-l_n\) is fixed and absorb that Frobenius power into the inner bases of~(13). Combining the geometric invariance of~(13) (Appendix~B) with Lemma~7.1 gives \((\rho(\gamma)-1)x=0\) for every geometric \(\gamma\in W_K\). By Proposition~6.2, some geometric element has \(\rho(\gamma)\neq 1\), so \(\rho(\gamma)-1\) is invertible on \(V\). This forces \(x=0\) in \(V\), contradicting~(10).
+\end{proof}
+
+\section{Additive subgroups}
+
+We now prove Theorem~B for translates of algebraic subgroups. We use two elementary facts on additive polynomials over \(\Omega\), whose short proofs via minimal-degree polynomials and Euclidean diagonalization in \(\Omega[\tau]\) are collected in Appendix~C. First, every closed subgroup \(B\subset\mathbb G_a^g\) over \(\Omega\) is cut out set-theoretically by finitely many additive polynomials. Second, any finite system of additive polynomials with finite common kernel defines a finite homomorphism onto its image, and if all output classes of a sequence of height \(O(p^{l_n})\) vanish in \(V\), then all input classes vanish in \(V\).
+
+\begin{stmt}{Proposition 8.1}
+If a closed additive subgroup \(B\subset G\) meets a product of finitely generated coordinate modules in infinitely many points, then \(B\) contains a positive-dimensional stable subgroup.
+\end{stmt}
+
+\begin{proof}
+Take a sequence of distinct points in the intersection, enlarge \(K\) to contain the coefficients of finitely many additive equations defining \(B\), and apply Lemma~7.1 to obtain a coordinate-class vector \(x=(x_i)_i\in V_0^g\). By~(10), we have \(x\neq 0\). Each defining additive row kills \(x\). By semilinearity of \(U_\gamma\) and commutation with \(\tau\), each defining row also kills \(U_\gamma x=(\rho_i(\gamma)x_i)_i\) for all \(\gamma\in W_K\). By additivity and continuity, it kills every vector obtained from \(x\) under the closed joint algebra \(R\) of Theorem~6.3.
+
+By Theorem~6.3, every defining equation of the intersection
+\[
+ B' = \bigcap_{n\ge 0} (S_f^N)^{-n} B
+\]
+annihilates \(x\). By Noetherianity, \(B'\) is cut out by finitely many of these additive equations. Since \(x\neq 0\) in \(V^g\), the second elementary fact above rules out finiteness of \(B'\). Its identity component \((B')^\circ\) therefore has positive dimension, is preserved by \(S_f^N\), and is stable by Lemma~2.1.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~B for subgroup translates]
+Shifting by a point of the intersection, we assume \(X=B\) is a closed algebraic subgroup. Let \(H\subset B\) be a connected stable subgroup of maximal dimension. We choose a coordinate projection \(\operatorname{pr}_I\colon G\to\mathbb G_a^{\dim H}\) whose differential is invertible on the tangent space of \(H\), so \(\operatorname{pr}_I|_H\) is surjective with finite kernel. Set \(W=\ker\operatorname{pr}_I\). By maximality of \(\dim H\), the subgroup \(B\cap W\) contains no positive-dimensional stable subgroup, because adding one to \(H\) would yield a larger stable subgroup in \(B\). Since \(S|_W\) is an iterate of the synchronized operator~(1) on \(W\), stability in \(W\) agrees with ambient stability by Lemma~2.1.
+
+If \(W=0\), then \(B=H=G\). Otherwise, write each \(x\in B(\Omega)\cap\Gamma\) as \(x=h+w\), where \(h\in H(\Omega)\) lifts \(\operatorname{pr}_I(x)\) and \(w\in B\cap W\). We check that the lifts \(h\) lie in a module of finite rank for the single operator \(S\). Restricting scalars along \(t\mapsto t^{c_i}\) places \(\operatorname{pr}_I(\Gamma)\) in a product of coordinate modules of finite rank over \(\mathbb F_p[S]\). We lift a finite generating set before division to \(H\) and include the finite kernel of \(\operatorname{pr}_I|_H\); any polynomial in \(S\) sending \(\operatorname{pr}_I(x)\) into the generated group sends \(h\) into the group generated by these lifts and the kernel. Extending scalars back to the individual \(A_0\)-actions places every residual point \(w\in B\cap W\) in a product of finite-rank coordinate modules.
+
+Enlarging those modules to products of division hulls, Proposition~5.2 puts all residual points \(w\) inside a product of finitely generated coordinate modules, and Proposition~8.1 leaves only finitely many values of \(w\). Thus \(B(\Omega)\cap\Gamma\) is covered by finitely many cosets of \(H\) inside \(B\). For irreducible components of the closure, we apply this argument to the identity component of \(\overline{B(\Omega)\cap\Gamma}\), which meets \(\Gamma\) densely. Irreducibility forces that identity component to equal its maximal stable subgroup, and every other component is a translate by a point of \(\Gamma\).
+\end{proof}
+
+\section{Nonlinear curves}
+
+To finish Theorem~B, let \(X\subset G\) be an irreducible affine curve that is not a translate of a connected additive subgroup. We prove that \(X(\Omega)\cap\Gamma\) is finite. By Proposition~5.2, it suffices to consider a product of finitely generated coordinate modules over \(K\). Let \(C\) be the smooth projective model of \(X\) over \(\Omega\), with coordinate functions \(f_i\) pulled back from \(X\). After a finite extension of \(K\), we define \(C\), the maps \(f_i\), and all algebraic constants below over \(K\), omitting the finite singular locus of \(X\).
+
+\subsection{An Artin--Schreier covering construction}
+
+To apply Samuel's theorem~\cite{Sa} in Section~9.2, we need a curve of genus at least two. Finite generation traps infinitely many points of \(X(\Omega)\cap\Gamma\) in a single division coset \(b_i+L_i(y_i)\), and because \(X\) is nonlinear, we can choose an \(\mathbb F_p^2\)-Artin--Schreier cover lifting all of these points to a curve of genus at least two.
+
+\begin{stmt}{Proposition 9.1}
+If \(X(\Omega)\cap\Gamma\) is infinite, then after enlarging \(K\) by a finite extension, there exists a smooth projective geometrically integral curve \(C_2\) of genus at least two over \(K\), together with a finite morphism \(C_2\to C\), such that infinitely many points of \(X(\Omega)\cap\Gamma\) lift to \(C_2(K)\).
+\end{stmt}
+
+\begin{proof}
+If \(g(C)\ge 2\) we take \(C_2=C\), so assume \(g(C)\le 1\). At a pole \(P\in C\) of \(f_i\), pick a local parameter \(z_P\) and put
+\[
+ m_{i,P} = \max\bigl\{j/p^{v_p(j)} : j>0,\ [z_P^{-j}]f_i\neq 0\bigr\},
+\]
+using the principal part of \(f_i\) at \(P\). For all but finitely many scalars \(a\in\Omega\), reducing \(af_i\) modulo elements \(u^p-u\) in the local Laurent series field gives a pole of exact order \(m_{i,P}\). Repeatedly replacing \(bz_P^{-pj}\) by \(b^{1/p}z_P^{-j}\) leaves at the highest remaining index a nonzero sum of distinct \(p\)-power roots \(a^{1/p^j}\) with fixed coefficients, and a pole order prime to \(p\) cannot be reduced further by subtracting \(u^p-u\).
+
+We select ramification poles on \(C\). When \(g(C)=1\), we fix any nonconstant \(f_i\) and one pole. When \(g(C)=0\), either at least two distinct poles appear among all \(f_i\), in which case we fix two of them, or all poles coincide at one point \(P\). In that last case, pick a parameter \(w\) on \(\mathbb P^1\) with pole at \(P\) and set \(z_P=1/w\), so every \(f_i\) is a polynomial in \(w\). If every nonconstant \(f_i\) satisfied \(m_{i,P}=1\), then all \(f_i\) would be additive polynomials plus constants, making \(X\) a subgroup translate. Hence some coordinate has \(m_{i,P}\ge 2\) (and \(m_{i,P}\ge 3\) when \(p=2\), as \(m_{i,P}\) is prime to \(p\)).
+
+For each coordinate \(i\), set \(L_i=\phi_{i,t^k}\) for a large common integer \(k\). We construct an \(\mathbb F_p\)-subspace \(V_i\subset\Omega\) of dimension \(kd_i\) such that every \(a\in V_i\) admits an additive polynomial \(R_{i,a}\) satisfying
+\[
+ R_{i,a}^p - R_{i,a} = a L_i,                            \tag{16}
+\]
+with pointwise \(p\)-th powers on the left. We interpolate each \(\mathbb F_p\)-linear functional \(\ker L_i\to\mathbb F_p\) by an additive polynomial \(R\) of degree less than \(\deg L_i\). Then \(R^p-R\) vanishes on \(\ker L_i\) and has degree at most \(\deg L_i\), so it equals \(aL_i\) for a unique scalar \(a\), giving an injective \(\mathbb F_p\)-linear map from the dual of \(\ker L_i\) into \(\Omega\).
+
+At each chosen pole \(P\), put \(m_P=\max_i m_{i,P}\). The bad tuples \((a_i)_i\in\prod_i V_i\) for which the top reduced coefficient of \(\sum_i a_i f_i\) vanishes at \(P\) form an \(\mathbb F_p\)-subspace of codimension tending to infinity with \(k\), because restricting to one coordinate attaining \(m_P\) bounds the kernel independently of \(k\). For large \(k\), a uniform random pair of tuples in \(\prod_i V_i\) makes each of its \(p^2-1\) nonzero \(\mathbb F_p\)-linear combinations uniformly distributed, so counting pairs gives two tuples \((a_i^{(1)})_i\) and \((a_i^{(2)})_i\) whose nonzero \(\mathbb F_p\)-span avoids every bad subspace.
+
+By finite generation of our coordinate modules, infinitely many points of \(X(\Omega)\cap\Gamma\) lie in fixed cosets \(b_i+L_i(y_i)\) with \(y_i\in K\). Using our two tuples, we define an \(\mathbb F_p^2\)-Artin--Schreier cover by
+\[
+ Z_\nu^p - Z_\nu = \sum_i a_i^{(\nu)}(f_i-b_i),\qquad \nu=1,2.
+\]
+By~(16), our infinitely many points lift with \(Z_\nu=\sum_i R_{i,a_i^{(\nu)}}(y_i)\in K\). Subtracting the constants \(b_i\) does not change principal parts at any pole \(P\). Every nonzero character of \(\mathbb F_p^2\) produces an Artin--Schreier equation with a reduced pole of order \(m_P\) prime to \(p\), so the cover is nontrivial and totally ramified at each chosen pole \(P\) (a proper inertia subgroup would be killed by some nonzero character, which also proves geometric connectedness off the poles).
+
+We compute the genus by Riemann--Hurwitz. For a degree-\(p\) step at a reduced pole of order \(m\) prime to \(p\), the normalized valuations of \(z_P\) and \(Z\) are \(p\) and \(-m\). Choose integers \(a,b\) with \(pa-mb=1\) and \(1\le b<p\). Then \(\varpi=z_P^a Z^b\) is a uniformizer, and each shift \(Z\mapsto Z+c\) (\(c\in\mathbb F_p^\times\)) changes \(\varpi\) by an element of valuation \(m+1\), giving different exponent \((m+1)(p-1)\) via the minimal polynomial of \(\varpi\). After the first degree-\(p\) step, Riemann--Hurwitz gives genus at least \(1\): in genus \(0\) with two poles the ramification contribution is at least \(4(p-1)\), in genus \(0\) with one pole of order \(m\ge 2\) it is at least \(3(p-1)\) for odd \(p\) and at least \(4\) for \(p=2\) (where \(m\ge 3\)), and in genus \(1\) there is already positive ramification. The second step remains totally ramified, giving genus at least \(2\). Passing to the smooth projective model over a fixed finite extension preserves all lifts off the poles.
+\end{proof}
+
+\subsection{Excluding the lifted points}
+
+We apply Samuel's theorem~\cite[Theorem~5]{Sa} to our infinitely many \(K\)-rational lifts on the genus-\(\ge 2\) curve \(C_2\) of Proposition~9.1. Extend constants to \(k=\overline{\mathbb F}_p\); Samuel's theorem allows arbitrary finite transcendence degree over \(k\) by the induction in~\cite[\S{}1, pp.~56--57]{Sa}. In the non-isotrivial case, \cite[Theorem~5(a)]{Sa} forces finiteness, because any curve over \(\overline{\mathbb F}_p\) descends to a finite field.
+
+Hence \(C_2\) is isotrivial. We find a curve \(C'\) defined over a finite field together with \(\operatorname{Aut}(C')\) and an isomorphism \(u\colon C_2\to C'\). By~\cite[Theorem~5(b)]{Sa}, every rational point of \(C_2\) is either \(u^{-1}(F_0^n(z_j))\) (\(n\ge 0\)) for finitely many points \(z_j\), or lies in \(u^{-1}(C'(\overline{\mathbb F}_p))\), where \(F_0\) is the finite-field Frobenius on \(C'\). Since \(u\) and \(u^{-1}\) involve finitely many coefficients, they descend to a finite extension \(K_1/K\). Only finitely many \(K\)-rational points map into \(C'(\overline{\mathbb F}_p)\), because \(K_1\) has finite constant field. The remaining infinitely many lifts lie in finitely many orbits \(u^{-1}(F_0^n(z_j))\), so one orbit supplies an infinite subset \(u^{-1}(F_0^{a_n}P_0)\), with \(P_0\) defined over a further finite constant extension \(K_2/K_1\).
+
+Any nonconstant coordinate function \(f_i\) of \(X\) pulls back to a nonconstant rational function on \(C_2\) with finite fibres. On the infinite orbit \(u^{-1}(F_0^{a_n}P_0)\), it takes infinitely many distinct values. Enlarging \(K\) to \(K_2\) and passing to a subsequence produces a sequence ruled out by Corollary~7.2. This contradiction proves finiteness for nonlinear curves and completes Theorem~B.
+
+\section{Discussion}
+
+By equalizing all Frobenius degrees with the single operator \(S=(\phi_{i,t^{D/d_i}})_i\), we settle the torsion classification for arbitrary products of generic-characteristic Drinfeld modules and the finite-rank Mordell--Lang problem for all curves and subgroup translates. In our proof of Theorem~B, the restriction to curves enters only through the Artin--Schreier covers and Samuel's theorem. Treating nonlinear subvarieties of dimension at least two requires other elimination tools, such as the Hasse-derivative method developed subsequently in~\cite{Co} using~\cite{Z}. Alongside our companion Bogomolov and bounded-height preprints~\cite{GoB,GoH}, we record four open problems.
+
+\begin{conjecture}[Non-product abelian uniformizable \(T\)-modules]
+Let \((G,\Phi)\) be an abelian uniformizable \(T\)-module of generic characteristic whose action \(\Phi_{t^i}\) has invertible leading \(\tau\)-matrix for some \(i\ge 1\) (Demangos~\cite[Conjectures~2.17--2.18]{De}). In particular, let
+\[
+ 0 \longrightarrow \phi_1 \longrightarrow E \longrightarrow \phi_2 \longrightarrow 0
+\]
+be a non-split extension of two equal-rank Drinfeld modules of generic characteristic. Every irreducible closed subvariety \(X\subset E\) with Zariski-dense torsion is a torsion translate of a connected algebraic sub-\(B\)-module of \(E\) for some nontrivial subring \(B\subset A\) (equivalently, a connected algebraic subgroup invariant under \(\Phi_{t^j}\) for some \(j\ge 1\), in the sense of~\cite[Definition~2.6 and Theorem~2.7]{De}).
+\end{conjecture}
+
+Non-split extensions of equal-rank Drinfeld modules are the simplest non-product test case of~\cite[Conjectures~2.17--2.18]{De} (and the corresponding Mordell--Lang Conjecture~2.19). Their differential \(d\Phi_t=tI+N\) can have a nonzero nilpotent part \(N\). That nilpotent part breaks the diagonal formal-logarithm linearization of Lemma~2.1 even though some iterate \(\Phi_{t^i}\) still has an invertible leading \(\tau\)-matrix, and it makes subring stability \(B\subset A\) necessary.
+
+\begin{conjecture}[Unlikely intersections for unequal-rank products]
+Let \(\Phi=\phi_1\times\cdots\times\phi_g\) be an arbitrary product of Drinfeld modules of generic characteristic with synchronized operator \(S\) as in~(1). Call a torsion translate of a connected \(S\)-stable subgroup an \emph{\(S\)-special subvariety}. If an irreducible closed subvariety \(X\subset G\) lies in no proper \(S\)-special subvariety, then the union of \(X\cap Y\) over all \(S\)-special subvarieties \(Y\subset G\) with \(\dim Y < \operatorname{codim}_G(X)\) is not Zariski dense in \(X\).
+\end{conjecture}
+
+For unequal ranks, Denis's parabola \(x=y^2\) rules out the naive Zilber--Pink statement formulated with algebraic \(\Phi\)-submodules. Lemma~2.1's exponent condition \(c_i=c_jp^a\) picks out the exact family of \(S\)-special subvarieties that should control higher-codimension unlikely intersections in arbitrary products.
+
+\begin{question}[Special characteristic]
+What is the analogue of Theorems~A and~B for products of Drinfeld modules of special (finite) \(A\)-characteristic \(\mathfrak p\neq 0\)?
+\end{question}
+
+In special characteristic, both the formal logarithm \(\ell_i\) of Lemma~2.1 (which requires \(t^{p^j}\neq t\)) and full adelic openness at the characteristic prime~\cite[Theorem~4.4(a)]{Pi} break down, and Frobenius isotriviality becomes much richer.
+
+\begin{question}[Effective height bounds for curves in Theorem~B]
+Let \(X\subset G\) be an irreducible nonlinear curve and \(\Gamma\subset G(\Omega)\) a finitely generated (or finite-rank) \(\Phi\)-submodule. Can we compute an explicit upper bound on the canonical heights of points in \(X(\Omega)\cap\Gamma\) in terms of the defining equations of \(X\), the modules \(\phi_i\), and the generators of \(\Gamma\)?
+\end{question}
+
+Two steps in our proof of Theorem~B are ineffective. First, Corollary~5.1 and Lemma~4.1 use Noetherianity and compactness subcovers, which enter when Proposition~5.2 passes from finite rank to finite generation. Second, Lemma~7.1 and Corollary~7.2 extract a subsequence to exclude isotrivial Frobenius orbits, which enters already when \(\Gamma\) is finitely generated. Over global function fields, effective height bounds exist for non-isotrivial lifted curves \(C_2\), whereas an effective bound in the isotrivial case would need a quantitative form of our sequence norm and Weil-action bound.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+
+\section{Local commutator proof of Lemma~4.1}
+
+We prove Lemma~4.1 for an open subgroup \(J\subset\prod_v\mathrm{GL}_m(O_v)\), a closed normal subgroup \(N\triangleleft J\), an element \(B\in J\) central modulo \(N\), and a scalar unit tuple \(z\) with \(\det B=z^m\).
+
+\begin{proof}[Proof of Lemma~4.1]
+The case \(m=1\) is immediate. At each place \(v\), write \(\pi\) for a local uniformizer and \(k\) for the residue field. Because \(J\) is open, at every \(v\) it contains a subgroup supported at \(v\): this factor equals \(\mathrm{GL}_m(O_v)\) outside finitely many places and contains \(1+\pi^s M_m(O_v)\) for some \(s\ge 1\) everywhere. Commutators of \(B\) with such elements lie in the subgroup \(N_v\subset N\) supported at \(v\).
+
+Fix \(v\), and let \(a\ge 0\) be the largest depth at which \(B_v\) is scalar modulo \(\pi^a\), with \(a=0\) for nonscalar reduction and \(a=\infty\) when \(B_v\) is scalar. If \(a=\infty\), then \((z_v^{-1}B_v)^m=1\) from the determinant condition. Otherwise \((z_v^{-1}B_v)^m\) has determinant \(1\) and equals the identity modulo \(\pi^a\). Write \(L_r\) for the depth-\(r\) kernel in \(\mathrm{SL}_m(O_v)\) when \(r\ge 1\), and set \(L_0=\mathrm{SL}_m(O_v)\).
+
+\medskip\noindent\textbf{Case 1: Good places (\(\mathrm{GL}_m(O_v)\subset J\) and \(|k|>5\)).}
+Every commutator \([B_v,g]\) with \(g\in\mathrm{GL}_m(O_v)\) lies in \(N_v\cap L_a\). We prove that \(N_v\cap L_a=L_a\).
+
+First suppose \(a=0\). We check that commutators modulo \(\pi\) generate a normal subgroup containing \(\mathrm{SL}_m(k)\). The projective class of a nonscalar matrix cannot commute projectively with every elementary unipotent, since conjugate unipotents cannot differ by a nonidentity scalar. Because \(\mathrm{PSL}_m(k)\) acts faithfully and doubly transitively on lines, the unipotents \(1+v\ell\) (for a fixed line spanned by \(v\) and linear forms \(\ell\) killing \(v\)) form an abelian normal subgroup of the point stabilizer whose conjugates generate \(\mathrm{PSL}_m(k)\) by elementary elimination. Any nontrivial normal subgroup is transitive by primitivity, so in the quotient all these conjugate subgroups have the same image. The quotient is therefore abelian and hence trivial, because elementary matrices are commutators with determinant-one diagonals over \(|k|>5\). This proves simplicity and perfectness of \(\mathrm{SL}_m(k)\), and taking commutators after adjoining the center shows that any subgroup mapping onto \(\mathrm{PSL}_m(k)\) equals \(\mathrm{SL}_m(k)\).
+
+Next suppose \(a>0\), and write \(B_v=\lambda I+\pi^a A\) with \(\lambda\in O_v^\times\) and \(\bar A\) nonscalar. In \(L_a/L_{a+1}\simeq\mathfrak{sl}_m(k)\), commutators yield the additive span of differences between conjugates of \(\bar A\), up to a fixed unit. Choose a conjugate of \(\bar A\) with a nonzero off-diagonal entry. Conjugating by a diagonal matrix that scales one coordinate by \(u\in k^\times\) gives differences
+\[
+ (u-1)R + (u^{-1}-1)C
+\]
+for its off-diagonal row \(R\) and column \(C\), at least one nonzero. The \(\mathbb F_p\)-additive span of \((u-1,u^{-1}-1)\) is all of \(k^2\). Indeed, a vanishing trace functional produces a Laurent polynomial
+\[
+ \sum_{j=0}^{h-1}\bigl(\alpha(u-1)+\beta(u^{-1}-1)\bigr)^{p^j} = 0
+\]
+on \(k^\times\), where \(|k|=p^h\). For odd \(p\) the exponents \(\pm p^j\) are distinct modulo \(|k|-1\), and the same holds for \(p=2\) because \(|k|>5\) gives \(h\ge 3\). Artin's linear independence of distinct characters on \(k^\times\) forces \(\alpha=\beta=0\). Isolating a row or column yields a rank-one nilpotent matrix, whose conjugates span \(\mathfrak{sl}_m(k)\) additively by elementary conjugation and scaling.
+
+At every depth \(r>a\), commutators of \(B_v\) with \(1+\pi^{r-a}X\) give modulo \(L_{r+1}\) the reduction over \(k\) of~(4), namely \(X\mapsto\pi^{-a}(B_v X B_v^{-1}-X)\). Its image over \(k\) contains a nonscalar matrix. For \(a>0\) we use a diagonal projection in a basis where \(\bar A\) has an off-diagonal entry. For \(a=0\) we use a rank-one projection whose image line is moved by \(\bar B_v\). A nonzero scalar difference of two rank-one projections has full rank and trace zero, forcing \(m=2\) and \(p=2\); the conjugate would then be the complementary projection, whose image is determined by the moved line, excluding at most one of the \(|k|\ge 8\) choices of complementary line. Conjugates of this nonscalar again span \(\mathfrak{sl}_m(k)\) by the row-and-column argument. Successive lifting and closedness of \(N_v\cap L_a\) give \(L_a\subset N_v\).
+
+\medskip\noindent\textbf{Case 2: Exceptional places.}
+Fix one of the finitely many remaining places \(v\), allowing arbitrary residue field including \(p=2\). We find a constant \(C\) independent of \(a\), \(B\), and \(N\) with \(L_{a+C}\subset N_v\). Write \(B_v=\lambda I+\pi^a A\) with \(\lambda\in O_v^\times\) and \(A\in M_m(O_v)\) having nonscalar reduction modulo \(\pi\). Because \(A\) commutes with \(B_v\), the map~(4) takes the form
+\[
+ T(X) = [A,X]\,B_v^{-1},
+\]
+which is integral and has trace zero. As \((B_v,\lambda,A)\) varies over this locus together with the limit stratum \(a=\infty\) (\(B_v=\lambda I\), giving \(T(X)=[A,X]/\lambda\)), the resulting family of integral linear maps \(T\colon M_m(O_v)\to\mathfrak{sl}_m(O_v)\) has compact closure \(\mathcal K\), because the set of matrices with nonscalar reduction is clopen in \(M_m(O_v)\).
+
+For every \(T\in\mathcal K\), the image over the infinite fraction field \(\operatorname{Frac}(O_v)\) contains a nonscalar matrix by the projection argument above. Because \(1+\pi^s M_m(O_v)\) is Zariski dense in \(\mathrm{GL}_m\) and diagonal scaling over an infinite field separates the row and column, the \(\operatorname{Frac}(O_v)\)-span of conjugates \(gT(X)g^{-1}\) (\(g\in 1+\pi^s M_m(O_v)\), \(X\in M_m(O_v)\)) is all of \(\mathfrak{sl}_m(\operatorname{Frac}(O_v))\). Each \(T\in\mathcal K\) therefore admits finitely many pairs \((g_k,X_k)\) giving a nonzero \((m^2-1)\times(m^2-1)\) minor in \(O_v\). By continuity the valuation of this minor stays bounded on a neighborhood of \(T\). A finite subcover of \(\mathcal K\) thus produces one uniform \(u\ge 0\) such that the \(O_v\)-span of these conjugates on integral inputs contains \(\pi^u\mathfrak{sl}_m(O_v)\).
+
+For every \(l\ge s\), a commutator of \(B_v\) with \(1+\pi^l X\) equals \(I+\pi^{a+l}T(X)\pmod{\pi^{a+2l}}\). Products of conjugates in \(N_v\cap L_{a+l}\) cover the full integral span modulo \(\pi^{a+2l}\), since scalar coefficients can be absorbed into \(X\). Set \(C=\max(s,u+1)+u\). Whenever \(l\ge\max(s,u+1)\), we have \(a+l+u<a+2l\), so commutators cover \(L_{a+l+u}/L_{a+l+u+1}\). Successive lifting and closedness prove \(L_{a+C}\subset N_v\).
+
+For \(a>0\), reducing the determinant equality gives \((z_v^{-1}B_v)^m\equiv I\pmod{\pi^a}\) without extracting roots. A uniform positive power sends every element of \(L_a\) into \(L_{a+C}\), using the exponent of \(L_0/L_C\) when \(a=0\) and repeated \(p\)-powers when \(a>0\). Taking a common multiple across the finitely many exceptional places and combining supported elements by closedness proves Lemma~4.1.
+\end{proof}
+
+\section{Technical verifications for Section~7}
+
+We collect four verifications for Sections~5.2 and~7: estimate~(10) and rational division hulls, well-definedness of~(11), geometric invariance for~(13), and the coefficient height bounds in Lemma~7.1.
+
+\begin{proof}[Canonical heights, estimate~(10), and rational division hulls]
+Fix a normal projective model of \(K\) over a finite field and an ample divisor, and let \(h\) be the logarithmic height from pole divisors weighted by intersection with the appropriate power of this divisor (for tuples, we take the maximum pole order at each prime divisor, or include a coordinate \(1\)). We extend \(h\) to finite extensions of \(K\) by pulling back the polarization and dividing by the extension degree; the projection formula gives compatibility. Standard height bounds hold for sums and products, together with \(h(x^p)=p\,h(x)\). In any fixed finite extension of \(K\), bounded height defines a finite set, since there are finitely many effective divisors of bounded degree over a finite field (by projective cycle parameter spaces) and the spaces of functions with prescribed pole bounds are finite.
+
+For \(P=\phi_t\) of degree \(Q=p^d\), dominance of the monic leading term outside a fixed ball at each place gives \(|h(Px)-Qh(x)|\le C_0\), with no error at integral places of the coefficients. Hence \(\widehat h(x)=\lim_{j\to\infty} Q^{-j}h(P^j x)\) exists, differs from \(h(x)\) by a bounded amount, and scales by \(Q\) under \(P\). Locally, these limits are ultrametric under addition and invariant under \(\mathbb F_p^\times\). For any nonzero \(a\in A_0\), the highest-degree iterate dominates strictly at every place with positive local limit, yielding \(\widehat h(\phi_a(x))=Q^{\deg a}\widehat h(x)\) because only finitely many places contribute along one orbit. By bounded-height finiteness, \(\widehat h\) vanishes on \(K\) precisely on torsion.
+
+On a free basis \(z_1,\dots,z_r\in K\) of a finitely generated \(A_0\)-module, \(\widehat h\bigl(\sum_j \phi_{a_j}(z_j)\bigr)\) is a finite sum of local ultrametric seminorms (since all iterates are integral outside a fixed finite set of places). We extend this sum to \(F^r\) by scaling and continuously to \(F_\infty^r\) with \(|t|_\infty=Q\). Its kernel on \(F_\infty^r\) is trivial: if a nonzero vector lay in the kernel, approximating its multiples by \(t^n\) coordinatewise by polynomial parts would yield polynomial vectors of unbounded degree with bounded canonical height, contradicting bounded-height finiteness and freeness. Compactness of the unit sphere in \(F_\infty^r\) gives~(10), and torsion summands leave~(10) unchanged.
+
+We also record the direct proof of finite generation of rational division hulls used in Proposition~5.2. If \(M=\sum_{j=1}^r \phi_{i,A_0}(z_j)\subset K\) and \(\phi_{i,a}(w)=\sum_j \phi_{i,f_j}(z_j)\) with \(0\neq a\in A_0\), Euclidean division \(f_j=aq_j+r_j\) (\(r_j=0\) or \(\deg r_j<\deg a\)) sets \(w'=w-\sum_j \phi_{i,q_j}(z_j)\in K\). The local ultrametric inequality and scaling of \(\widehat h\) give
+\[
+ Q_i^{\deg a}\widehat h(w') \le \sum_{r_j\neq 0} Q_i^{\deg r_j}\widehat h(z_j),
+ \qquad\text{so}\qquad
+ \widehat h(w') \le Q_i^{-1}\sum_{j=1}^r \widehat h(z_j),
+\]
+including when \(a\) is constant. Bounded-height finiteness leaves only finitely many coset representatives \(w'\in K\).
+\end{proof}
+
+\begin{proof}[Well-definedness of~(11)]
+For any finite sum \(\sum_j a_j[b_j]\), expand the outer coefficients \(a_j\) in an \(\overline{\mathbb F}_p\)-basis of their \(\overline{\mathbb F}_p\)-span. All constant multipliers lie in one finite field \(\mathbb F_{p^q}\). Partition \(\mathbb N\) into the finitely many infinite congruence subsequences where \(l_n\bmod q\) is constant (finite classes do not affect the \(\limsup\)). On each subsequence, every \(c\in\mathbb F_{p^q}\) satisfies \(c\,b^{p^{l_n}}=(c^{p^{-l_n}}b)^{p^{l_n}}\) with \(c^{p^{-l_n}}\) fixed along the subsequence. Moving constants inside the brackets reduces the sum to one with \(\overline{\mathbb F}_p\)-independent outer coefficients \(a_j\). Because \(\gamma\in W_K\) acts on \(\overline{\mathbb F}_p\) by \(c\mapsto c^{p^s}\), the same reduction works on the right-hand side of~(11) and preserves \(\overline{\mathbb F}_p\)-independence.
+
+Choose a finite extension \(L/K\) containing all entries. We claim that \(\overline{\mathbb F}_p\)-independent \(a_j\in L\) are linearly independent over \(L^{p^r}\) for some \(r\ge 1\). Otherwise the decreasing relation spaces over \(L^{p^r}\) would stabilize at positive dimension, and their unique reduced row-echelon bases would lie in \(\bigcap_{r\ge 1} L^{p^r}\), which equals the constant field of \(L\) by inspecting divisors.
+
+At any fixed divisorial valuation \(v\) of \(L\), we verify~(12) for all large \(n\) (with \(l_n\ge r\)) whenever not all \(b_j\) vanish. Extend the \(a_j\) to an \(L^{p^r}\)-basis of \(L\). Monomials with exponents below \(p^r\) in a uniformizer and lifts of a \(p\)-basis of the residue field form a second \(L^{p^r}\)-basis of \(L\): distinct uniformizer exponents give distinct valuations modulo \(p^r\), lowest residue terms with equal exponent cannot cancel by independence, and the monomial count matches \([L:L^{p^r}]\) since the residue transcendence degree drops by one. Changing basis shifts valuations by at most a fixed constant, proving~(12) in both directions.
+
+Because poles lie in a fixed finite set, summing~(12) gives the subsequential norm identity \(\|\sum_j a_j[b_j]\|=h((b_j)_j)\) (equivalently \(h((1,b_j)_j)\)) whenever the \(a_j\) are \(\overline{\mathbb F}_p\)-independent. Since \(\gamma(a_j)\) stay \(\overline{\mathbb F}_p\)-independent, the right-hand side of~(11) has norm \(p^s\) times as large on every infinite congruence subsequence. Taking the maximum over these subsequences gives \(\|U_\gamma y\|=p^s\|y\|\), proving well-definedness and continuity of~(11) on \(V_0\) by completion.
+\end{proof}
+
+\begin{proof}[Geometric invariance for~(13)]
+Suppose \(x=(x_n)\) has the rational form~(13) with fixed entries and nonzero denominators and represents an element of \(V_0\), and let \(\gamma\in W_K\) be geometric and fix all \(a_j,a'_j\). Subtract any finite approximant \(\sum_k u_k[v_k]\) from \(x_n\) and clear the denominator. The transformed numerator is the corresponding finite expression with \(\gamma\) acting on the outer coefficients \(u_k\). Because geometric \(\gamma\) fixes \(\overline{\mathbb F}_p\) and all \(a_j,a'_j\), the \(\overline{\mathbb F}_p\)-linear relations among \(\{a_j,u_k a'_m\}\) agree with those among \(\{a_j,\gamma(u_k)a'_m\}\), so constant-field reduction produces matching independent bases.
+
+Formula~(12) then shows that at every fixed place the valuation changes by \(O_v(1)\), and an identically zero numerator stays zero. To compare heights, only the finitely many places where either approximant has a pole matter. At every other place, the pole order of either difference equals the pole order of \(x_n\) when positive and zero otherwise. Thus both differences have the same seminorm. Letting the approximation error tend to zero gives \(U_\gamma x=x\).
+\end{proof}
+
+\begin{proof}[Coefficient height bounds in Lemma~7.1]
+Write \(P=\tau^d+\sum_{a=1}^d A_a\tau^{d-a}\), \(C=\sum_{i\ge 0} u_i\tau^{-i}\), and \(C^{-1}=\sum_{j\ge 0} v_j\tau^{-j}\) with \(u_0=v_0=1\). At any place above a pole of a coefficient of \(P\), let \(H\) be the largest coefficient pole order in the extended valuation with its original normalization. Let \(U_i\) and \(V_j\) be the pole orders of \(u_i\) and \(v_j\), truncated below at zero. Comparing coefficients in~(6) and \(C^{-1}P=\tau^d C^{-1}\) yields
+\[
+ Q U_i \le \max_{1\le a\le\min(d,i)}\bigl(H + p^{d-a} U_{i-a}\bigr),\qquad
+ Q V_j \le \max_{1\le a\le\min(d,j)}\bigl(V_{j-a} + p^{a-j} H\bigr).
+\]
+Induction gives \(U_i\le H/\bigl(Q(1-1/p)\bigr)\) and \(p^j V_j\le jH\), with no other poles. Summing with normalized weights gives \(h(u_i)=O(1)\) and \(h(v_j)=O((j+1)p^{-j})\).
+\end{proof}
+
+\section{Additive polynomial equations and diagonalization}
+
+We give the proofs of the two elementary additive-polynomial facts used in Section~8.
+
+\begin{proof}[Additive defining equations for closed subgroups of \(\mathbb G_a^g\)]
+Let \(B\subset\mathbb G_a^g\) be a closed subgroup over \(\Omega\). A nonzero polynomial \(f\) of minimal total degree vanishing on a proper subgroup \(B\) is additive. For any \(b\in B\), the difference \(f(X+b)-f(X)-f(b)\) has smaller degree in \(X\) and vanishes on \(B\), hence vanishes identically. Applying minimality again in the translation variable yields \(f(X+Y)-f(X)-f(Y)=0\), so \(f\) is additive.
+
+Using perfection of \(\Omega\), the right Euclidean algorithm in \(\Omega[\tau]\) (writing \(A=BQ+R\)) brings any nonzero row of additive polynomials to one nonzero entry by invertible additive variable changes. For a connected subgroup \(B\), that coordinate vanishes on \(B\), and induction produces additive defining equations while carrying \(B\) onto a coordinate subspace. For a disconnected subgroup \(B\), we first straighten \(B^\circ\); the image in the coordinate quotient is a finite \(\mathbb F_p\)-space. In each quotient coordinate we impose the separable additive polynomial whose kernel is the finite projection (built by successively adjoining \(\mathbb F_p\)-basis vectors), and on this finite product we impose the \(\mathbb F_p\)-linear equations defining the image, extended by additive interpolation.
+\end{proof}
+
+\begin{proof}[Finite-kernel diagonalization and action on \(V\)]
+Let \(M\) be a matrix of additive polynomials over \(\Omega\) with finite common kernel in \(\mathbb G_a^g\). Row operations via left division and column operations via right division in \(\Omega[\tau]\) put \(M\) in diagonal form: any nonzero remainder at a pivot lowers the pivot's \(\tau\)-degree, and clearing its row and column passes to the smaller matrix. Finite kernel leaves a nonzero diagonal entry for every input coordinate, giving a finite homomorphism onto the image. Since invertible additive changes act continuously on \(V^g\) and every nonzero one-variable additive polynomial acts invertibly on \(V\) by Section~7.2, vanishing of all output classes in \(V\) forces vanishing of all input classes.
+\end{proof}
+
+\section{Stalder's semisimplicity theorem and reduced norms at infinity}
+
+We prove Propositions~6.1 and~6.2. In the module with variable \(z\) below, we identify the abstract parameter \(t\) of \(F_\infty=\mathbb F_p((t^{-1}))\) with \(z\), keeping \(t\in K\) for its structural value.
+
+\begin{proof}[Proof of Proposition~6.1]
+Consider \(M=K[\tau]\) as a \(K[z]\)-module where \(z\) acts by right composition with \(P\), and let \(\mathcal F\) be left multiplication by \(\tau\), semilinear for the \(p\)-power map on coefficients fixing \(z\). In the basis \(1,\tau,\dots,\tau^{d-1}\), the linearization of \(\mathcal F\) has determinant \(\pm(z-t)\), so it is invertible over \(K(z)\).
+
+We first show that the rational endomorphisms of \(M_{K(z)}\) commuting with \(\mathcal F\) equal \(E_i\). If \(R\) and \(A\) are the matrices of such an endomorphism and of \(\mathcal F\), then
+\[
+ R A = A R^{(p)},
+\]
+where the superscript acts on matrix entries while fixing \(z\). Away from \(z=t\), the multiset of finite poles of \(R\) with their maximal orders agrees with its Frobenius transform. Write \(b(x)\) for the maximal pole order at \(x\). Since the Frobenius orbit of \(t\) is infinite in generic characteristic and \(b\) has finite support, shift invariance away from \(t\) gives
+\[
+ b(t)=b(t^p)=b(t^{p^2})=\cdots=0,
+\]
+and the backward tail vanishes likewise by finite support. Every finite pole of \(R\) is therefore algebraic over \(\mathbb F_p\), so a nonzero polynomial in \(\mathbb F_p[z]\) clears all finite poles. Polynomial endomorphisms commute with left \(K[\tau]\) and are right multiplications by elements commuting with \(P\), giving \(E_i\).
+
+Over \(\bar K((z^{-1}))\), the basis \(1,\tau,\dots,\tau^{d-1}\) and right \(z\)-action identify \(M\otimes_{K[z]}\bar K((z^{-1}))\) with \(\mathcal D\) by leading degrees modulo \(d\). Every \(\mathcal F\)-equivariant endomorphism of \(\mathcal D\) commutes with left scalars and left \(\tau\), hence by continuity with left multiplication by all series, so it is right multiplication by an element of \(D_P\). This identification respects the Galois action, with \(D_P\) acting on the right and reversing multiplication.
+
+Now consider the rational endomorphism module \(H=\operatorname{End}_{K(z)}(M_{K(z)})\) with semilinear operator \(R\mapsto AR^{(p)}A^{-1}\). Since \(\det A=\pm(z-t)\neq 0\) in \(K(z)\), its linearization is bijective over \(K(z)\), so \(H\) is a restricted \(F_K\)-module in the sense of~\cite[Definition~3.6]{St}; we next verify that \(H\) is \'etale at \(z^{-1}=0\), hence \(\mathfrak p\)-restricted for \(\mathfrak p=(z^{-1})\). In the completed module, the lattice of series of degree at most \(d-1\) has basis \(1,\tau,\dots,\tau^{d-1}\) over \(\bar K[[z^{-1}]]\). Because the leading terms of degrees \(d,\dots,2d-1\) are monic, the linearized image under \(\mathcal F^d\) is \(z\) times that lattice. Writing the matrix of the linearized \(d\)-th iterate on \(M\) as \(zU\) with \(U\) integral invertible over \(K[z^{-1}]_{(z^{-1})}\), the factors \(z\) cancel on \(H\) to give
+\[
+ R \longmapsto U\,R^{(p^d)}\,U^{-1}.
+\]
+Let \(L_j\) be the lattice over \(K[z^{-1}]_{(z^{-1})}\) spanned by the \(j\)-th semilinear image of the endomorphism lattice, so \(L_d=L_0\). The sum \(L_0+\cdots+L_{d-1}\) is free over the discrete valuation ring \(K[z^{-1}]_{(z^{-1})}\), and the linearization on it is surjective and hence invertible. Using spans of images avoids assuming \(K\) is perfect.
+
+We apply Stalder~\cite[Theorems~4.8 and~5.15(a), Proposition~4.6]{St} with global function field \(F=\mathbb F_p(z)\), coefficient ring \(A=\mathbb F_p[z^{-1}]\), and maximal ideal \(\mathfrak p=(z^{-1})\) to the trivial module and \(H\). Those theorems apply to restricted \(F_K\)-modules with no characteristic hypothesis on the structural map; the only requirement on \(K\) is that it be finitely generated over \(\mathbb F_p\), so it contains finitely many roots of unity.
+
+Scalar extension to \(\operatorname{Frac}(F_\infty\otimes_{\mathbb F_p}K)\) is fully faithful relative to \(F_\infty/F\) and preserves the \(\mathfrak p\)-restricted (\'etale lattice) condition. Realization on solutions over \(K^{\mathrm{sep}}((z^{-1}))\) is also fully faithful, so the Galois-fixed solutions are the rational solutions tensored with \(F_\infty\). Passing from \(K^{\mathrm{sep}}\) to \(\bar K\) adds no solutions: in an \'etale basis, the coefficients of a fixed vector from its lowest power of \(z^{-1}\) upward satisfy systems \(v-A_0 v^{(p)}=b\) with identity Jacobian, making each entry separable over the prior field. Since every element of \(D_P=C\mathbb F_Q((\tau^{-1}))C^{-1}\) has coefficients in \(K^{\mathrm{sep}}\) and \(W_K\) is dense in \(\operatorname{Gal}(K^{\mathrm{sep}}/K)\), the \(W_K\)-fixed part of \(D_P\) equals \(E_\infty\), proving~(8).
+
+By~(8), the \(F_\infty\)-span of \(\rho(W_K)\) is a finite-dimensional subalgebra of \(D_P\), hence a division ring, whose centralizer in \(D_P\) is \(E_\infty\). By the double centralizer theorem in a central simple algebra (which also holds for inseparable subfields), this span equals \(B_P=\operatorname{Cent}_{D_P}(E_\infty)\), a central division algebra of degree \(m_i=d_i/e_i\) over \(E_\infty\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~6.2]
+At a closed point \(x\in U\) of residue degree \(s\), a lift \(\gamma\in W_K\) of arithmetic Frobenius on the finite \'etale covers of \(U\) exists by the surjection from the generic Galois group onto the fundamental group of a normal model, or by choosing compatible specializations of the finite \'etale algebras. Equation~(6) defines successive finite \'etale extensions over \(U\). Put \(\eta=C^{-1}\rho(\gamma)C\in\mathbb F_Q((\tau^{-1}))\), so that \(\gamma(C)\tau^s=C\eta\). Specializing at \(x\) involves only the coefficients of \(C\) (extending uniquely to any purely inseparable \(p\)-power roots in \(C^{-1}\) inside the algebraically closed residue field \(\kappa\)) and gives
+\[
+ \overline C^{(p^s)}\tau^s = \overline C\,\eta,
+ \qquad\text{hence}\qquad
+ \eta = \overline C^{-1}\tau^s\overline C.
+\]
+Conjugating \(\eta\) by \(\overline C\) therefore recovers \(\tau^s\). The same specialization identifies the embedded \(E_\infty\) with its reduced copy, because elements of \(B_i\) conjugated by \(C^{-1}\) also have constant coefficients, and both identifications preserve reduced norms.
+
+In the specialized module \(M\) of Section~3.1 completed at infinity over \(\kappa((z^{-1}))\), right multiplication by \(D_{\bar P}\) gives the opposite algebra acting on a \(d\)-dimensional space. This splits \(D_{\bar P}^{\mathrm{op}}\) by simplicity and dimension. Restricting to the centralizer of \(E_\infty\) yields a representation in the endomorphisms over \(E_\infty\otimes_{F_\infty}\kappa((z^{-1}))\) on the same rank-\(m\) module. The constant extension \(\kappa((z^{-1}))/F_\infty\) is separable, since \(1,z^{-1},\dots,z^{-(p-1)}\) remain linearly independent over \(p\)-th powers in \(\kappa((z^{-1}))\). Thus \(E_\infty\otimes_{F_\infty}\kappa((z^{-1}))\) is a product of fields even when \(E_i/F\) is inseparable. On each component this gives a splitting representation for the opposite centralizer, again by simplicity and dimension. The reduced norm of \(\rho(\gamma)\) over \(E_\infty\) therefore equals the determinant \(\delta_{i,x}\) of Proposition~3.1(a), as using the opposite algebra preserves reduced norms.
+
+In particular, the geometric Weil group acts nontrivially in every factor, even after a finite extension of \(K\). Otherwise~(7) would factor through the Weil degree \(s(\gamma)\), forcing positive powers of Frobenius elements at two points over different primes of \(B_i\) to match once their degrees agree. Yet by~(2), their reduced norms have distinct nonempty finite supports.
+\end{proof}
+
+\makeatletter
+\let\origbibtitlestyle\@bibtitlestyle
+\renewcommand{\@bibtitlestyle}{\origbibtitlestyle{\bibliofont\noindent The works \cite{BNS}, \cite{Co}, and \cite{Z} are cited for comparison and attribution; no result from these works is assumed. In \cite{GT} we use the numbering of the authors' version.\par}}
+\makeatother
+\begin{thebibliography}{BGT}
+
+\bibitem[BGT]{BGT} J. P. Bell, D. Ghioca, and T. J. Tucker, \emph{The Dynamical Mordell--Lang Conjecture}, Math. Surveys Monogr. 210, Amer. Math. Soc., Providence, RI, 2016.
+
+\bibitem[BNS]{BNS} G. Binyamini, D. Novikov, and F. M. Saettone, The Pila--Zannier strategy for Drinfeld modules and Drinfeld modular curves, arXiv:2607.19952v2, 2026.
+
+\bibitem[Co]{Co} T. Coverdale, Mordell--Lang for products of Drinfeld modules in generic characteristic, Hexagon preprint \href{https://hexagonmath.org/2612.03831v1}{hexagon:2612.03831v1} (2026).
+
+\bibitem[De]{De} L. Demangos, Some examples toward a Manin--Mumford conjecture for abelian uniformizable \(T\)-modules, \emph{Ann. Fac. Sci. Toulouse Math.} (6) 25 (2016), 171--190.
+
+\bibitem[Dn]{Dn} L. Denis, G\'eom\'etrie diophantienne sur les modules de Drinfeld, in \emph{The Arithmetic of Function Fields}, Ohio State Univ. Math. Res. Inst. Publ. 2, de Gruyter, Berlin, 1992, 285--302.
+
+\bibitem[Gh]{Gh} D. Ghioca, The Mordell--Lang theorem for Drinfeld modules, \emph{Int. Math. Res. Not.} 2005, no. 53, 3273--3307.
+
+\bibitem[GhF]{GhF} D. Ghioca, Towards the full Mordell--Lang conjecture for Drinfeld modules, \emph{Canad. Math. Bull.} 53 (2010), 95--101.
+
+\bibitem[GT]{GT} D. Ghioca and T. J. Tucker, A dynamical version of the Mordell--Lang conjecture for the additive group, \emph{Compos. Math.} 144 (2008), 304--316.
+
+\bibitem[GoB]{GoB} D. Goel, A Bogomolov theorem for products of Drinfeld modules of arbitrary ranks, \href{https://hexagonmath.org/2612.03663}{hexagon:2612.03663} and \href{https://doi.org/10.5281/zenodo.25361584}{doi:10.5281/zenodo.25361584} (preprint, December 17, 2026).
+
+\bibitem[GoH]{GoH} D. Goel, The Bombieri--Masser--Zannier (1999) bounded height theorem extends to arbitrary products of Drinfeld modules of generic characteristic, \href{https://hexagonmath.org/2612.04567}{hexagon:2612.04567} and \href{https://doi.org/10.5281/zenodo.25367993}{doi:10.5281/zenodo.25367993} (preprint, December 18, 2026).
+
+\bibitem[Pi]{Pi} R. Pink, Kummer theory for Drinfeld modules, \emph{Algebra Number Theory} 10 (2016), 215--234.
+
+\bibitem[PR]{PR} R. Pink and E. R\"utsche, Adelic openness for Drinfeld modules in generic characteristic, \emph{J. Number Theory} 129 (2009), 882--907.
+
+\bibitem[Sa]{Sa} P. Samuel, Compl\'ements \`a un article de Hans Grauert sur la conjecture de Mordell, \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} 29 (1966), 55--62.
+
+\bibitem[Sc]{Sc} T. Scanlon, Diophantine geometry of the torsion of a Drinfeld module, \emph{J. Number Theory} 97 (2002), 10--25.
+
+\bibitem[St]{St} N. Stalder, The semisimplicity conjecture for \(A\)-motives, \emph{Compos. Math.} 146 (2010), 561--598.
+
+\bibitem[Yu]{Yu} J.-K. Yu, A Sato--Tate law for Drinfeld modules, \emph{Compos. Math.} 138 (2003), 189--197.
+
+\bibitem[Z]{Z} D. Zywina, The Sato--Tate law for Drinfeld modules, \emph{Trans. Amer. Math. Soc.} 368 (2016), no. 3, 2185--2222 (arXiv:1110.4098v1).
+
+\end{thebibliography}
+
+\end{document}
