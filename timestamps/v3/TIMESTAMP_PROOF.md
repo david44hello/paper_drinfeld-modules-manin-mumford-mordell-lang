@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 02:32:20 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `37b88825802e01783c50b655f61152ed41b7a8a7fe98e890e61bf645206c3a5e`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 02:32:14 UTC** (signed by DigiCert, serial `0x5B327312A0A40511666E1FF249A5A45C`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 02:32 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981385 at 2026-12-24 03:40:08 UTC** (block hash `000000000000000000000f58b95908128ac8c439731ab41d56a4d461ba403d16`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `37b88825802e01783c50b655f61152ed41b7a8a7fe98e890e61bf645206c3a5e`) at **`2026-12-24 02:32:14 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `drinfeld_modules_manin_mumford_mordell_lang_v3.pdf.tsr` certifies `drinfeld_modules_manin_mumford_mordell_lang_v3.pdf` (SHA-256 `21fd4fb4c9df26a4c20cba76896bf8b957fc35291a8ca99b4b1c32da5302c721`) at **`2026-12-24 02:32:14 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `37b88825802e01783c50b655f61152ed41b7a8a7fe98e890e61bf645206c3a5e`) — **Pending Bitcoin confirmation — submitted 2026-12-24 02:32 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `drinfeld_modules_manin_mumford_mordell_lang_v3.pdf.ots` certifies `drinfeld_modules_manin_mumford_mordell_lang_v3.pdf` (SHA-256 `21fd4fb4c9df26a4c20cba76896bf8b957fc35291a8ca99b4b1c32da5302c721`) — **Pending Bitcoin confirmation — submitted 2026-12-24 02:32 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `37b88825802e01783c50b655f61152ed41b7a8a7fe98e890e61bf645206c3a5e`) — **Confirmed in Bitcoin block #981385 at `2026-12-24 03:40:08 UTC`** (block `000000000000000000000f58b95908128ac8c439731ab41d56a4d461ba403d16`).
+- **OpenTimestamps (`.ots`):** `drinfeld_modules_manin_mumford_mordell_lang_v3.pdf.ots` certifies `drinfeld_modules_manin_mumford_mordell_lang_v3.pdf` (SHA-256 `21fd4fb4c9df26a4c20cba76896bf8b957fc35291a8ca99b4b1c32da5302c721`) — **Confirmed in Bitcoin block #981385 at `2026-12-24 03:40:08 UTC`** (block `000000000000000000000f58b95908128ac8c439731ab41d56a4d461ba403d16`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25586357
