@@ -1,9 +1,9 @@
 # Demangos's (2016) Manin–Mumford Conjecture Proven for Products of Equal-Rank Drinfeld Modules
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-24)  
+**Version:** `v5` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/SGJFJ.RZGAJ  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25607619  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25766758  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25319871  
 **Hexagon Math:** https://hexagonmath.org/2612.03344
 
@@ -13,8 +13,8 @@ Let G be a finite product of Drinfeld modules of generic characteristic. We clas
 
 ## Contents
 
-- `paper/drinfeld_modules_manin_mumford_mordell_lang_v4.pdf`: the paper (v4, 25 pages).
-- `paper/drinfeld_modules_manin_mumford_mordell_lang_v4.tex`: its LaTeX source.
+- `paper/drinfeld_modules_manin_mumford_mordell_lang_v5.pdf`: the paper (v5, 26 pages).
+- `paper/drinfeld_modules_manin_mumford_mordell_lang_v5.tex`: its LaTeX source.
 - `paper/figures/fig1_manin_mumford_landscape.pdf, paper/figures/fig2_denis_synchronization.pdf`: the figures.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.

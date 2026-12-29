@@ -53,8 +53,9 @@ Let \(G\) be a finite product of Drinfeld modules of generic characteristic. We 
 \item \textbf{2026-12-18, 14:20 UTC} --- This paper, v2: \href{https://doi.org/10.5281/zenodo.25386737}{doi:10.5281/zenodo.25386737} $\cdot$ \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v2}{GitHub v2}
 \item \textbf{2026-12-24, 02:32 UTC} --- This paper, v3: \href{https://doi.org/10.5281/zenodo.25586357}{doi:10.5281/zenodo.25586357} $\cdot$ \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v3}{GitHub v3}
 \item \textbf{2026-12-24, 16:50 UTC} --- This paper, v4: \href{https://doi.org/10.5281/zenodo.25607619}{doi:10.5281/zenodo.25607619} $\cdot$ \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v4}{GitHub v4}
+\item \textbf{2026-12-29, 19:35 UTC} --- This paper, v5: \href{https://doi.org/10.5281/zenodo.25766758}{doi:10.5281/zenodo.25766758} $\cdot$ \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/v5}{GitHub v5}
 \end{itemize}}
-\footnotetext[2]{\raggedright Lean formalization forthcoming.}
+\footnotetext[2]{\raggedright Lean source link (when available): \href{https://github.com/david44hello/paper_drinfeld-modules-manin-mumford-mordell-lang/tree/main/lean}{https://github.com/david44hello/paper\_drinfeld-modules-manin-mumford-mordell-lang/tree/main/lean}}
 }
 \setcounter{footnote}{2}
 
@@ -169,6 +170,8 @@ Fourth, we verify that these replacements suffice. Any product isogeny is finite
 \begin{remark}[Chronology and subsequent work]
 Our first version appeared publicly on Zenodo on December 17, 2026 (see Footnote~1 for the dates), one day before Coverdale's preprint~\cite{Co}, which cites it. Since its first version, this paper settles Demangos's torsion conjecture for all products (including unequal ranks) and finite-rank Mordell--Lang for all curves and subgroup translates. Coverdale's subsequent preprint extends the finite-rank statement to higher-dimensional varieties, uniform bounds, and Carlitz tensor powers, relying on~\cite{Z} at infinity whereas our proof avoids~\cite{Z}. Specifically, Theorems~A and~B of the present paper establish Manin--Mumford for all closed subvarieties of arbitrary products via the synchronized operator~(1) and the joint finite-place homothety theorem (Theorem~4.3), together with finite-rank Mordell--Lang for curves and translates of algebraic subgroups, deriving the Weil-algebra centralizer at infinity directly from Stalder's published semisimplicity theorem~\cite{St}. Both works use the Galois action at infinity on sequences of growing height; \cite{Co} uses Hasse derivatives for arbitrary dimension and states that it does not use the theorems of the present paper~\cite[p.~3]{Co}.
 \end{remark}
+
+After the posting of the initial version, we learned of Dakota Charles Baker's December 14, 2026 preprint~\cite{Ba} (revised December 22, 2026 as~\cite{Ba3}), which proves a uniform Bogomolov theorem and fixed-module small-height consequences for powers of a single Drinfeld \(\mathbb F_q[T]\)-module in generic characteristic. Our work was carried out independently and treats a wider class of ambient groups and point sets: Theorems~A and~B classify torsion-dense subvarieties in arbitrary products of distinct Drinfeld modules of equal or unequal ranks and settle finite-rank Mordell--Lang for all curves and subgroup translates, without a single-module or Northcott hypothesis. Specifically, already in his December 14, 2026 first version~\cite[Theorem~2 and Corollary~4.7]{Ba} (expanded in~\cite[Theorem~2 and Corollary~4.7(i)--(iii)]{Ba3}), Baker obtains a notable uniform Bogomolov theorem for powers \(\phi^g\) of any rank-\(r\) Drinfeld \(\mathbb F_q[T]\)-module over a product-formula field of generic characteristic, with height gap and degree bounds depending only on \(q\), \(r\), \(g\), and \(\Delta\), together with fixed-module Bogomolov and Manin--Mumford consequences over Northcott fields. His proof proceeds by a completely different local filled Julia-set and Frobenius-interpolation method, and his paper also proves Andr\'e--Oort for Drinfeld modular varieties with inseparable CM fields, a sharp Zilber--Pink dichotomy in special characteristic, and conditional Zilber--Pink results in generic characteristic. Whereas Baker's Theorem~2 and Corollary~4.7 deliver stronger quantitative small-height and uniform degree bounds on powers \(\phi^g\) of one module, the present paper (first posted December 17, 2026) handles arbitrary finite products \(G=\phi_1\times\cdots\times\phi_g\) of distinct Drinfeld \(A\)-modules of equal or unequal ranks over any algebraically closed field of generic characteristic---introducing the synchronized operator~(1) for unequal ranks---and proves finite-rank Mordell--Lang for all curves and translates of algebraic subgroups via finite-place homothety and the infinite-place Weil representation.
 
 \section{Stable subgroups and periodic varieties}
 
@@ -586,7 +589,7 @@ Any nonconstant coordinate function \(f_i\) of \(X\) pulls back to a nonconstant
 
 \section{Discussion}
 
-By equalizing all Frobenius degrees with the single operator \(S=(\phi_{i,t^{D/d_i}})_i\), we settle the torsion classification for arbitrary products of generic-characteristic Drinfeld modules and the finite-rank Mordell--Lang problem for all curves and subgroup translates. In our proof of Theorem~B, the restriction to curves enters only through the Artin--Schreier covers and Samuel's theorem. Treating nonlinear subvarieties of dimension at least two requires other elimination tools, such as the Hasse-derivative method developed subsequently in~\cite{Co} using~\cite{Z}. Alongside our companion Bogomolov and bounded-height preprints~\cite{GoB,GoH}, we record four open problems.
+By equalizing all Frobenius degrees with the single operator \(S=(\phi_{i,t^{D/d_i}})_i\), we settle the torsion classification for arbitrary products of generic-characteristic Drinfeld modules and the finite-rank Mordell--Lang problem for all curves and subgroup translates. In our proof of Theorem~B, the restriction to curves enters only through the Artin--Schreier covers and Samuel's theorem. Treating nonlinear subvarieties of dimension at least two requires other elimination tools, such as the Hasse-derivative method developed subsequently in~\cite{Co} using~\cite{Z}. Alongside our companion Bogomolov and bounded-height preprints~\cite{GoB,GoH} and Baker's prior uniform Bogomolov and unlikely-intersection work~\cite{Ba,Ba3}, we record four open problems.
 
 \begin{conjecture}[Non-product abelian uniformizable \(T\)-modules]
 Let \((G,\Phi)\) be an abelian uniformizable \(T\)-module of generic characteristic whose action \(\Phi_{t^i}\) has invertible leading \(\tau\)-matrix for some \(i\ge 1\) (Demangos~\cite[Conjectures~2.17--2.18]{De}). In particular, let
@@ -608,7 +611,7 @@ For unequal ranks, Denis's parabola \(x=y^2\) rules out the naive Zilber--Pink s
 What is the analogue of Theorems~A and~B for products of Drinfeld modules of special (finite) \(A\)-characteristic \(\mathfrak p\neq 0\)?
 \end{question}
 
-In special characteristic, both the formal logarithm \(\ell_i\) of Lemma~2.1 (which requires \(t^{p^j}\neq t\)) and full adelic openness at the characteristic prime~\cite[Theorem~4.4(a)]{Pi} break down, and Frobenius isotriviality becomes much richer.
+In special characteristic, both the formal logarithm \(\ell_i\) of Lemma~2.1 (which requires \(t^{p^j}\neq t\)) and full adelic openness at the characteristic prime~\cite[Theorem~4.4(a)]{Pi} break down, and Frobenius isotriviality becomes much richer. In the Zilber--Pink direction in special characteristic, Baker~\cite[Theorems~3 and~4]{Ba,Ba3} establishes a sharp dichotomy controlled by the number of isotrivial factors.
 
 \begin{question}[Effective height bounds for curves in Theorem~B]
 Let \(X\subset G\) be an irreducible nonlinear curve and \(\Gamma\subset G(\Omega)\) a finitely generated (or finite-rank) \(\Phi\)-submodule. Can we compute an explicit upper bound on the canonical heights of points in \(X(\Omega)\cap\Gamma\) in terms of the defining equations of \(X\), the modules \(\phi_i\), and the generators of \(\Gamma\)?
@@ -617,7 +620,7 @@ Let \(X\subset G\) be an irreducible nonlinear curve and \(\Gamma\subset G(\Omeg
 Two steps in our proof of Theorem~B are ineffective. First, Corollary~5.1 and Lemma~4.1 use Noetherianity and compactness subcovers, which enter when Proposition~5.2 passes from finite rank to finite generation. Second, Lemma~7.1 and Corollary~7.2 extract a subsequence to exclude isotrivial Frobenius orbits, which enters already when \(\Gamma\) is finitely generated. Over global function fields, effective height bounds exist for non-isotrivial lifted curves \(C_2\), whereas an effective bound in the isotrivial case would need a quantitative form of our sequence norm and Weil-action bound.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+We thank Dakota Charles Baker for correspondence. This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \appendix
 
@@ -768,9 +771,13 @@ In particular, the geometric Weil group acts nontrivially in every factor, even 
 
 \makeatletter
 \let\origbibtitlestyle\@bibtitlestyle
-\renewcommand{\@bibtitlestyle}{\origbibtitlestyle{\bibliofont\noindent The works \cite{BNS}, \cite{Co}, and \cite{Z} are cited for comparison and attribution; no result from these works is assumed. In \cite{GT} we use the numbering of the authors' version.\par}}
+\renewcommand{\@bibtitlestyle}{\origbibtitlestyle{\bibliofont\noindent The works \cite{Ba}, \cite{Ba3}, \cite{BNS}, \cite{Co}, and \cite{Z} are cited for comparison and attribution; no result from these works is assumed. In \cite{GT} we use the numbering of the authors' version.\par}}
 \makeatother
 \begin{thebibliography}{BGT}
+
+\bibitem[Ba]{Ba} D. C. Baker, Unlikely intersections for Drinfeld modules in positive characteristic, Version~1, Zenodo preprint \href{https://doi.org/10.5281/zenodo.25217074}{doi:10.5281/zenodo.25217074} (December~14, 2026).
+
+\bibitem[Ba3]{Ba3} D. C. Baker, Unlikely intersections for Drinfeld modules: Andr\'e--Oort, uniform Bogomolov, and Zilber--Pink in special characteristic, Version~3, Zenodo preprint \href{https://doi.org/10.5281/zenodo.25553629}{doi:10.5281/zenodo.25553629} (December~22, 2026).
 
 \bibitem[BGT]{BGT} J. P. Bell, D. Ghioca, and T. J. Tucker, \emph{The Dynamical Mordell--Lang Conjecture}, Math. Surveys Monogr. 210, Amer. Math. Soc., Providence, RI, 2016.
 
