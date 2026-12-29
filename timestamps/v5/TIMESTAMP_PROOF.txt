@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-29 19:36:07 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 7ca35f29324d9d709527b0cda55424fc0996b1c986b9bf1e7dde0950eb4898d2
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-29 19:36:01 UTC (signed by DigiCert, serial 0xEC915CB8AB0AE9144D853CF7AFFDE910; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-29 19:36 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #982210 at 2026-12-29 20:41:32 UTC (block hash 000000000000000000019ef5be4fd83e4d6fce1667a51a316ffcef8057e4aa9a; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 7ca35f29324d9d709527b0cda55424fc0996b1c986b9bf1e7dde0950eb4898d2) at 2026-12-29 19:36:01 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): drinfeld_modules_manin_mumford_mordell_lang_v5.pdf.tsr certifies drinfeld_modules_manin_mumford_mordell_lang_v5.pdf (SHA-256 63f3f99be93c0b2067d3a2e6b21a8c2266eeab4c632abd2430cbc855fe7ef904) at 2026-12-29 19:36:01 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 7ca35f29324d9d709527b0cda55424fc0996b1c986b9bf1e7dde0950eb4898d2) — Pending Bitcoin confirmation — submitted 2026-12-29 19:36 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): drinfeld_modules_manin_mumford_mordell_lang_v5.pdf.ots certifies drinfeld_modules_manin_mumford_mordell_lang_v5.pdf (SHA-256 63f3f99be93c0b2067d3a2e6b21a8c2266eeab4c632abd2430cbc855fe7ef904) — Pending Bitcoin confirmation — submitted 2026-12-29 19:36 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 7ca35f29324d9d709527b0cda55424fc0996b1c986b9bf1e7dde0950eb4898d2) — Confirmed in Bitcoin block #982210 at 2026-12-29 20:41:32 UTC (block 000000000000000000019ef5be4fd83e4d6fce1667a51a316ffcef8057e4aa9a).
+- OpenTimestamps (.ots): drinfeld_modules_manin_mumford_mordell_lang_v5.pdf.ots certifies drinfeld_modules_manin_mumford_mordell_lang_v5.pdf (SHA-256 63f3f99be93c0b2067d3a2e6b21a8c2266eeab4c632abd2430cbc855fe7ef904) — Confirmed in Bitcoin block #982210 at 2026-12-29 20:41:32 UTC (block 000000000000000000019ef5be4fd83e4d6fce1667a51a316ffcef8057e4aa9a).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
